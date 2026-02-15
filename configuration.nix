@@ -30,7 +30,7 @@
   nix.gc = {
     automatic = true;
     dates = "weekly";
-    options = "--delete-older-than 30d";
+    options = "--delete-older-than 14d";
   };
 
   # Enable zram
@@ -187,7 +187,7 @@
     unzip
 
     # Wine Stuff
-    winePackages.staging
+    wineWow64Packages.stable
     winetricks
 
     # Other

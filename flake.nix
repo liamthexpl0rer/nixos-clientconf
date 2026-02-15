@@ -1,29 +1,18 @@
 {
-  description = "NixOS configuration";
-
+  description = "NixOS configuration with flake-parts";
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+    flake-parts.url = "github:hercules-ci/flake-parts";
+
     nix-citizen.url = "github:LovingMelody/nix-citizen";
   };
 
-  outputs = { self, nixpkgs, nix-citizen, ...}@inputs: {
-    nixosConfigurations.jlk-gamingpc = nixpkgs.lib.nixosSystem {
-      modules = [
-        ./configuration.nix
-
-        # Configuring the shell environment
-        ./modules/shell.nix
-
-        # Configure and enable declaritive flatpak
-        ./modules/flatpak.nix
-
-        # Add printers
-        ./modules/printers.nix
-
-        # Installing Star Citizen
-        (import ./flake-modules/star-citizen.nix)
+  outputs = inputs@{ flake-parts, ... }:
+    flake-parts.lib.mkFlake { inherit inputs; } {
+      systems = [ "x86_64-linux" "x86_64-darwin" ];
+      imports = [
+        ./flake-modules/system.nix
       ];
     };
-  };
 }

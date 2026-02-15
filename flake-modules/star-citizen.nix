@@ -1,12 +1,9 @@
-{ inputs, ...}:
-let
-    star-citizen = inputs.nix-citizen
-in
+{ inputs, ... }:
+
 {
-  nixosModules.default = {
-    imports = [
-      star-citizen.nixosModules.default
-    ];
+  imports = [
+    inputs.nix-citizen.nixosModules.default
+  ];
 
   # Cachix setup
   nix.settings = {

@@ -22,7 +22,7 @@
         ./modules/printers.nix
 
         # Installing Star Citizen
-        (import ./flake-modules/star-citizen.nix { inherit inputs; }).nixosModules.default
+        ./flake-modules/star-citizen.nix
       ];
     };
   };

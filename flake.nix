@@ -7,7 +7,7 @@
     nix-citizen.url = "github:LovingMelody/nix-citizen";
   };
 
-  outputs = { self, nixpkgs, ...}@inputs: {
+  outputs = { self, nixpkgs, nix-citizen, ...}@inputs: {
     nixosConfigurations.jlk-gamingpc = nixpkgs.lib.nixosSystem {
       modules = [
         ./configuration.nix

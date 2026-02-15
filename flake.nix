@@ -22,7 +22,7 @@
         ./modules/printers.nix
 
         # Installing Star Citizen
-        ./flake-modules/star-citizen.nix
+        (import ./flake-modules/star-citizen.nix)
       ];
     };
   };

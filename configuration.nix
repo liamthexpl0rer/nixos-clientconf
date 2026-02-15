@@ -8,18 +8,6 @@
   imports = [
     # Include the results of the hardware scan.
     /etc/nixos/hardware-configuration.nix
-
-    # Configuring the shell environment
-    ./modules/shell.nix
-
-    # Configure and enable declaritive flatpak
-    ./modules/flatpak.nix
-
-    # Add printers
-    ./modules/printers.nix
-
-    # Installing Star Citizen
-    # ./modules/star-citizen.nix
     ];
 
   # Bootloader.

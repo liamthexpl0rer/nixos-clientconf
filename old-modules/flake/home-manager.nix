@@ -2,7 +2,7 @@
 
   flake = {
     # Reusable Home Manager module.
-    homeModules.bash= { pkgs, ... }: {
+    homeModules.zsh= { pkgs, ... }: {
       programs.zsh = {
         enable = true;
         enableCompletion = true;
@@ -16,7 +16,6 @@
           update = "sudo nixos-rebuild switch";
         };
       };
-      home.packages = [ pkgs.hello ];
     };
 
     # Concrete Home Manager configuration.

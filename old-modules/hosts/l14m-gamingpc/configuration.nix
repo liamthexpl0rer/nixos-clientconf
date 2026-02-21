@@ -10,7 +10,7 @@
     /etc/nixos/hardware-configuration.nix
     ];
 
-  # Bootloader.
+  # Bootloader
   boot.loader.systemd-boot = {
     enable = true;
     consoleMode = "max";

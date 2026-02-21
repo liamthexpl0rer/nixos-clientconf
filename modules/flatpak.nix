@@ -1,12 +1,7 @@
-{ pkgs, ... }:
+{ inputs, pkgs, ... }: {
 
-{
-  # Install nix-flatpak
   imports = [
-    (fetchGit {
-      url = "https://github.com/gmodena/nix-flatpak.git";
-      rev = "440818969ac2cbd77bfe025e884d0aa528991374";
-    } + "/modules/nixos.nix")
+    inputs.nix-flatpak.nixosModules.nix-flatpak
   ];
 
   # Enable & configure flatpak

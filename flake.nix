@@ -19,8 +19,8 @@
     flake-parts.lib.mkFlake { inherit inputs; } {
       systems = [ "x86_64-linux" "x86_64-darwin" ];
       imports = [
-        ./flake-modules/system.nix
-        ./flake-modules/home-manager.nix
+        ./modules/flake/system.nix
+        ./modules/flake/home-manager.nix
       ];
     };
 }

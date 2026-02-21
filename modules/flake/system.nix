@@ -6,11 +6,11 @@
       modules = [
         ../hosts/l14m-gamingpc/configuration.nix
 
-        ../modules/users.nix
-        ../modules/shell.nix
-        ../modules/flatpak.nix
-        ../modules/printers.nix
-        ../modules/star-citizen.nix
+        ../nixos/users.nix
+        ../nixos/shell.nix
+        ../nixos/flatpak.nix
+        ../nixos/printers.nix
+        ../nixos/star-citizen.nix
       ];
     };
 
@@ -19,10 +19,10 @@
       modules = [
         ../hosts/l14m-laptop/configuration.nix
 
-        ../modules/users.nix
-        ../modules/shell.nix
-        ../modules/flatpak.nix
-        ../modules/printers.nix
+        ../nixos/users.nix
+        ../nixos/shell.nix
+        ../nixos/flatpak.nix
+        ../nixos/printers.nix
       ];
     };
   };

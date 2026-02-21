@@ -139,9 +139,6 @@
   # Enable policies for chromium based browsers
   programs.chromium.enable = true;
 
-  # Enable the docker deamon
-  virtualisation.docker.enable = true;
-
   # Enable AppImage support
   programs.appimage = {
     enable = true;

@@ -1,5 +1,5 @@
 {
-  flake.modules.nixos.steam =  {
+  flake.modules.nixos.steam = {pkgs, ... }: {
     # Install flatpak packages
     services.flatpak.packages = [
         "com.valvesoftware.Steam"
@@ -15,5 +15,9 @@
         ];
       };
     };
+
+    environment.systemPackages = with pkgs; [
+      steam-devices-udev-rules
+    ];
   };
 }

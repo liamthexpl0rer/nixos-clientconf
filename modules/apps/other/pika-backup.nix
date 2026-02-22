@@ -1,5 +1,9 @@
 {
-  flake.modules.nixos.pikabackup =  {
+  flake.modules.nixos.pikabackup = { pkgs, ... }: {
+    environment.systemPackages = with pkgs; [
+      gnome.gvfs
+    ];
+
     # Install flatpak packages
     services.flatpak.packages = [
         "org.gnome.World.PikaBackup"

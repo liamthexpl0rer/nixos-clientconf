@@ -1,5 +1,7 @@
 {
   flake.modules.nixos.print =  {
+    services.printing.enable = true;
+
     hardware.printers = {
       ensureDefaultPrinter = "HP_Laser_MFP_135w";
       ensurePrinters = [

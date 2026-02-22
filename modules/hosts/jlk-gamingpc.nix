@@ -4,19 +4,33 @@
     imports = with config.flake.modules.nixos; [
         # Modules (nixos/flake)
         base
-        zsh
+        shell
         flatpak
 
-        # Modules (flatpak)
-        pikabackup
+        # Application Groups
         social
         office
+
+        # Applications
+        pikabackup
         steam
         hytale
 
         # Users
         jlk
     ];
+
+    home-manager.users.jlk = {
+      imports = with config.flake.modules.homeManager; [
+        # Application Groups
+        dev
+
+        # Single Applications
+        wine
+        browser
+      ];
+      home.stateVersion = "25.11";
+    };
 
     # Mounting Drives
     fileSystems."/mnt/outsource" = {
@@ -42,37 +56,11 @@
       mpv
     ];
 
-    # Enable CUPS to print documents.
-    services.printing.enable = true;
-
     # Enable policies for chromium based browsers
     programs.chromium.enable = true;
 
-    # Enable AppImage support
-    programs.appimage = {
-      enable = true;
-      binfmt = true;
-    };
-
     # Enable OpenRGB (needed for udev rules)
     services.hardware.openrgb.enable = true;
-
-    # List packages installed in system profile. To search, run:
-    # $ nix search wget
-    environment.systemPackages = with pkgs; [
-      # Essential
-      git
-      bind
-      tree
-      unzip
-
-      # Wine Stuff
-      wineWow64Packages.stable
-      winetricks
-
-      # Other
-      steam-devices-udev-rules
-    ];
 
     # This value determines the NixOS release from which the default
     # settings for stateful data, like file locations and database versions

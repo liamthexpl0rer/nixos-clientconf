@@ -28,7 +28,7 @@
           #opencbm
           #vice
         ];
-        initialPassword"initpw";
+        initialPassword = "initpw";
       };
     };
   };

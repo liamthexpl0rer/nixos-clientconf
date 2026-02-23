@@ -28,6 +28,7 @@
           #opencbm
           #vice
         ];
+        initialPassword"initpw";
       };
     };
   };

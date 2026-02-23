@@ -30,7 +30,7 @@
           lengthMode = "fit";
           opacity = "translucent";
           screen = "all";
-          height = "56";
+          height = 56;
           widgets = [
             {
               name = "org.kde.plasma.icontasks";
@@ -56,7 +56,7 @@
           lengthMode = "fill";
           opacity = "adaptive";
           screen = "all";
-          height = "32";
+          height = 32;
           widgets = [
             {
               name = "org.kde.plasma.icontasks";

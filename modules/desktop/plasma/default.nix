@@ -11,7 +11,7 @@
       workspace = {
         lookAndFeel = "Amethyst";
         iconTheme = "Tela-dark";
-        curser.theme = "WhiteSur-cursors";
+        cursor.theme = "WhiteSur-cursors";
         wallpaper = "/home/jlk/Bilder/wallpapers/elitedangerous_sun-behind-planet.png";
       };
 

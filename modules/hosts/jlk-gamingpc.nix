@@ -13,8 +13,10 @@
 
         # Applications
         pikabackup
+        virt-manager
         steam
         hytale
+        star-citizen
 
         # Users
         jlk
@@ -22,12 +24,15 @@
 
     home-manager.users.jlk = {
       imports = with config.flake.modules.homeManager; [
+        base
+
         # Application Groups
         dev
 
         # Single Applications
         wine
         browser
+        r2modman
       ];
       home.stateVersion = "25.11";
     };

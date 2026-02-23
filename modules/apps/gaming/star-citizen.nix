@@ -23,5 +23,6 @@
         export MANGO_HUD=1;
       '';
     };
+    nixpkgs.config.allowUnfree = true;
   };
 }

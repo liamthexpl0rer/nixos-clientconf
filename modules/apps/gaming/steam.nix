@@ -12,6 +12,9 @@
       "com.valvesoftware.Steam".Context = {
         filesystems = [
           "/mnt/outsource/exthome/Games/SteamLibrary/:rw"
+
+          # For r2modman
+          "/home/jlk/.config/r2modmanPlus-local/:rw"
         ];
       };
     };

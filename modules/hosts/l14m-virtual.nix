@@ -5,6 +5,7 @@
         # Modules (nixos/flake)
         base
         shell
+        vm-guest
 
         # Users
         jlk

@@ -21,7 +21,6 @@
           theme = "__aurorae__svg__Colorful-Dark-Color-Aurorae-6";
         };
         cursor.theme = "WhiteSur-cursors";
-        wallpaper = "/home/jlk/Bilder/wallpapers/elitedangerous_sun-behind-planet.png";
       };
 
       desktop = {

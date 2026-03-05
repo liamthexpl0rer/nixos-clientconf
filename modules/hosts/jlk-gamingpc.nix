@@ -13,7 +13,6 @@
 
         # Applications
         pikabackup
-        virt-manager
         steam
         hytale
         star-citizen
@@ -33,6 +32,7 @@
         wine
         browser
         r2modman
+        filezilla
       ];
       home.stateVersion = "25.11";
     };

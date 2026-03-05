@@ -6,7 +6,7 @@
 
     # Install flatpak packages
     services.flatpak.packages = [
-      "im.fluffychat.Fluffychat"
+      "com.teamspeak.TeamSpeak"
       "dev.vencord.Vesktop"
       "com.obsproject.Studio"
     ];

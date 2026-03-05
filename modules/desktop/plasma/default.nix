@@ -1,8 +1,14 @@
 { inputs, ... }: {
 
-  flake.modules.homeManager.desktop = { pkgs, ... }: {
+  flake.modules.homeManager.desktop = { pkgs, kdePackages, ... }: {
     imports = [
       inputs.plasma-manager.homeModules.plasma-manager
+    ];
+
+    home.packages = with pkgs; [
+      whitesur-kde
+      tela-icon-theme
+      local.colorfuldarkglobal6-kde
     ];
 
     programs.plasma = {

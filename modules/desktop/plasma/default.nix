@@ -4,6 +4,9 @@
     imports = [
       inputs.plasma-manager.homeModules.plasma-manager
     ];
+    nixpkgs.overlays = [
+      inputs.self.overlays.default
+    ];
 
     home.packages = with pkgs; [
       whitesur-kde

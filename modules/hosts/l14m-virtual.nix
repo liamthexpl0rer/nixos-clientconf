@@ -13,7 +13,7 @@
 
     home-manager.users.jlk = {
       imports = with config.flake.modules.homeManager; [
-        dev
+        git
         base
         desktop
       ];

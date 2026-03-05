@@ -29,6 +29,7 @@
         dev
 
         # Single Applications
+        git
         wine
         browser
         r2modman

@@ -31,7 +31,8 @@
         # Single Applications
         git
         wine
-        browser
+        brave
+        easyeffects
         r2modman
         filezilla
       ];

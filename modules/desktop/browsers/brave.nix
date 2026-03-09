@@ -1,5 +1,5 @@
 {
-  flake.modules.homeManager.browser = { pkgs, ... }: {
+  flake.modules.homeManager.brave = { pkgs, ... }: {
     programs.chromium = {
       enable = true;
       package = pkgs.brave;
@@ -13,7 +13,7 @@
       ];
       commandLineArgs = [
         "--disable-features=WebRtcAllowInputVolumeAdjustment"
-        "--webrtc-ip-handling-policy=disable_non_proxied_udp"
+        # "--webrtc-ip-handling-policy=disable_non_proxied_udp"
         "--disable-sync-types='PASSWORDS,AUTOFILL,TYPED_URLS,APPS'"
       ];
     };

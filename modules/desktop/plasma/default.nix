@@ -18,7 +18,9 @@
       enable = true;
 
       workspace = {
+        theme = "Amethyst";
         iconTheme = "Tela-dark";
+        colorScheme = "StyleDarkCyanColor";
         windowDecorations = {
           library = "org.kde.kwin.aurorae.v2";
           theme = "__aurorae__svg__Colorful-Dark-Color-Aurorae-6";
@@ -37,6 +39,7 @@
         {
           alignment = "center";
           location = "bottom";
+          floating = true;
           hiding = "dodgewindows";
           lengthMode = "fit";
           opacity = "translucent";

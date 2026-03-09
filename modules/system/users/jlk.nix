@@ -4,7 +4,7 @@
       git = {
         email = "liamthexpl0rer@pm.me";
         username = "liamthexpl0rer";
-        signingkey = "426A111CF89AEFD6";
+        signingkey = "CA0665A319E98B8B";
       };
     };
 

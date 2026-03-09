@@ -6,7 +6,7 @@
 
     # Install flatpak packages
     services.flatpak.packages = [
-      "com.teamspeak.TeamSpeak"
+      "info.mumble.Mumble"
       "dev.vencord.Vesktop"
       "com.obsproject.Studio"
     ];

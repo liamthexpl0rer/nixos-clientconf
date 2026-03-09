@@ -6,6 +6,7 @@
       unzip
       gnupg
       opensc
+      pinentry-tty
     ];
   };
 }

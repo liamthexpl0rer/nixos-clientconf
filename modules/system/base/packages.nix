@@ -5,6 +5,7 @@
       tree
       unzip
       gnupg
+      opensc
     ];
   };
 }

@@ -13,6 +13,7 @@
 
         # Applications
         pikabackup
+        gnupg
         steam
         hytale
         star-citizen

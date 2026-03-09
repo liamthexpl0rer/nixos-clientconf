@@ -4,9 +4,6 @@
       bind
       tree
       unzip
-      gnupg
-      opensc
-      pinentry-tty
     ];
   };
 }

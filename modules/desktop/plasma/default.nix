@@ -8,12 +8,6 @@
       inputs.self.overlays.default
     ];
 
-    home.packages = with pkgs; [
-      whitesur-kde
-      tela-icon-theme
-      colorfuldarkglobal6-kde
-    ];
-
     programs.plasma = {
       enable = true;
 

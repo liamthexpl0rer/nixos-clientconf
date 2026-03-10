@@ -32,6 +32,7 @@
         # Single Applications
         wine
         brave
+        packettracer
         nitrokey-app2
         easyeffects
         r2modman

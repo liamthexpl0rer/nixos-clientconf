@@ -11,7 +11,7 @@
     home.packages = with pkgs; [
       whitesur-kde
       tela-icon-theme
-      local.colorfuldarkglobal6-kde
+      colorfuldarkglobal6-kde
     ];
 
     programs.plasma = {

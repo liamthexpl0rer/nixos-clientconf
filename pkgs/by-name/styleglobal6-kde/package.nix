@@ -12,7 +12,7 @@ stdenvNoCC.mkDerivation {
     owner = "L4ki";
     repo = "Style-Plasma-Themes";
     rev = "0c622970109e9541d55164d98847ca0a6e630554";
-    hash = "sha256-0c622970109e9541d55164d98847ca0a6e630554";
+    hash = "sha256-0c622970109e9541d55164d98847ca0a6e630554ss";
   };
 
   installPhase = ''

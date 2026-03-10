@@ -17,17 +17,6 @@
     programs.plasma = {
       enable = true;
 
-      workspace = {
-        theme = "Amethyst";
-        iconTheme = "Tela-dark";
-        colorScheme = "StyleDarkCyanColor";
-        windowDecorations = {
-          library = "org.kde.kwin.aurorae.v2";
-          theme = "__aurorae__svg__Colorful-Dark-Color-Aurorae-6";
-        };
-        cursor.theme = "WhiteSur-cursors";
-      };
-
       desktop = {
         icons = {
           arrangement = "leftToRight";
@@ -101,6 +90,9 @@
                   dateDisplayFormat= "BesideTime";
                 };
               };
+            }
+            {
+              name = "org.kde.plasma.weather";
             }
             {
               name = "org.kde.plasma.panelspacer";

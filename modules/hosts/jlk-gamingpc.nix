@@ -30,9 +30,9 @@
         dev
 
         # Single Applications
-        git
         wine
         brave
+        nitrokey-app2
         easyeffects
         r2modman
         filezilla

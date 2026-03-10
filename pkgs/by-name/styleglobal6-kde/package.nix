@@ -18,7 +18,7 @@ stdenvNoCC.mkDerivation {
   installPhase = ''
     mkdir -p "$out/share/plasma/desktoptheme/Style-Global-6"
     mkdir -p "$out/share/color-schemes"
-    mkdir -p "$out/share/aurorae"
+    mkdir -p "$out/share/aurorae/themes"
     mkdir -p "$out/share/wallpapers/"
 
     cp -rd "Style Global Themes/Style-Global-6"/* -t "$out/share/plasma/desktoptheme/Style-Global-6/"

@@ -6,7 +6,7 @@
 
     programs.gnupg.agent = {
       enable = true;
-      pinentryPackage = with pkgs; pinentry-tty;
+      pinentryPackage = with pkgs; pinentry-all;
       enableSSHSupport = true;
     };
 

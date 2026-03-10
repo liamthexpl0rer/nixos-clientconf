@@ -1,6 +1,6 @@
 topLevel: {
 
-  flake.modules.homeManager.git = { config, ... }: {
+  flake.modules.homeManager.base = { config, ... }: {
     programs.git = {
       enable = true;
       settings = {

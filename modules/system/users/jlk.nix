@@ -2,7 +2,7 @@
   flake = {
     meta.users.jlk = {
       git = {
-        email = "liamthexpl0rer@noreply.codeberg.org";
+        email = "liamthexpl0rer@pm.me";
         username = "liamthexpl0rer";
         key = "";
       };
@@ -12,7 +12,7 @@
     modules.nixos.jlk = { pkgs, ... }: {
       users.users.jlk = {
         isNormalUser = true;
-        description = "L14m";
+        description = "JLK";
         extraGroups = [ "networkmanager" "wheel" ];
         packages = with pkgs; [
           # Essential

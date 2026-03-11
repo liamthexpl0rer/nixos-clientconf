@@ -50,6 +50,12 @@
     services.displayManager.sddm.enable = true;
     services.desktopManager.plasma6.enable = true;
 
+    # Enable the Hyprland Desktop Environment
+    programs.hyprland = {
+      enable = true;
+      withUWSM = true; # recommended for most users
+    };
+
     # Configure keymap in X11
     services.xserver.xkb = {
       layout = "de";

@@ -14,7 +14,7 @@
     home-manager.users.jlk = {
       imports = with config.flake.modules.homeManager; [
         base
-        desktop
+        hyprland
       ];
       home.stateVersion = "25.11";
     };

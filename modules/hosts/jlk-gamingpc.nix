@@ -26,6 +26,9 @@
       imports = with config.flake.modules.homeManager; [
         base
 
+        # Testing
+        hyprland
+
         # Application Groups
         dev
 

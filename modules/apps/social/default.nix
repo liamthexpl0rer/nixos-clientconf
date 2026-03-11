@@ -7,6 +7,7 @@
     # Install flatpak packages
     services.flatpak.packages = [
       "info.mumble.Mumble"
+      "im.riot.Riot"
       "dev.vencord.Vesktop"
       "com.obsproject.Studio"
     ];

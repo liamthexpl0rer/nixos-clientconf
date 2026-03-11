@@ -1,10 +1,5 @@
 {
   flake.modules.nixos.base = {pkgs, ... }: {
-    imports = [
-      # Include the results of the hardware scan.
-      /etc/nixos/hardware-configuration.nix
-    ];
-
     # Bootloader
     boot.loader.systemd-boot = {
       enable = true;
@@ -53,7 +48,7 @@
     # Enable the Hyprland Desktop Environment
     programs.hyprland = {
       enable = true;
-      withUWSM = true; # recommended for most users
+      # withUWSM = true; # recommended for most users
     };
 
     # Configure keymap in X11

@@ -1,7 +1,10 @@
 { config, pkgs, ... }: {
 
   flake.modules.nixos."hosts/l14m-virtual" = { pkgs, ... }: {
-    imports = with config.flake.modules.nixos; [
+    imports = [
+      # Include the results of the hardware scan.
+      ./_hardware-configuration.nix
+    ] ++ (with config.flake.modules.nixos; [
         # Modules (nixos/flake)
         base
         shell
@@ -9,7 +12,7 @@
 
         # Users
         jlk
-    ];
+    ]);
 
     home-manager.users.jlk = {
       imports = with config.flake.modules.homeManager; [

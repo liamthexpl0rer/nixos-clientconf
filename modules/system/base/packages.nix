@@ -4,6 +4,7 @@
       bind
       tree
       unzip
+      nerd-fonts.meslo-lg
     ];
   };
 }

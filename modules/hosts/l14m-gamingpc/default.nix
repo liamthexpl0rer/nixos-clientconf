@@ -1,6 +1,6 @@
 { config, pkgs, ... }: {
 
-  flake.modules.nixos."hosts/jlk-gamingpc" = { pkgs, ... }: {
+  flake.modules.nixos."hosts/l14m-gamingpc" = { pkgs, ... }: {
     imports = [
       # Include the results of the hardware scan.
       ./_hardware-configuration.nix
@@ -16,7 +16,6 @@
 
         # Applications
         pikabackup
-        gnupg
         steam
         hytale
         star-citizen
@@ -56,20 +55,6 @@
         "nofail" # Prevent system from failing if this drive doesn't mount
       ];
     };
-
-    # Exclude KDE Plasma Applications
-    environment.plasma6.excludePackages = with pkgs; [
-      kdePackages.discover
-      kdePackages.elisa
-      kdePackages.kdepim-runtime
-      kdePackages.kmahjongg
-      kdePackages.kmines
-      kdePackages.konversation
-      kdePackages.kpat
-      kdePackages.ksudoku
-      kdePackages.ktorrent
-      mpv
-    ];
 
     # Enable policies for chromium based browsers
     programs.chromium.enable = true;

@@ -17,5 +17,9 @@
         "--disable-sync-types='PASSWORDS,AUTOFILL,TYPED_URLS,APPS'"
       ];
     };
+
+    wayland.windowManager.hyprland.settings.windowrule = [
+      "float on, match:title _crx_nngceckbapebfimnlniiiahkandclblb"
+    ];
   };
 }

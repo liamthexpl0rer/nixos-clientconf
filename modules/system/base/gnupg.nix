@@ -1,5 +1,5 @@
 {
-  flake.modules.nixos.gnupg = { pkgs, ... }: {
+  flake.modules.nixos.base = { pkgs, ... }: {
     services.udev.packages = with pkgs; [
       nitrokey-udev-rules 
     ];

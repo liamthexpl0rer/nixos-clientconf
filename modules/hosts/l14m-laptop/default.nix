@@ -16,7 +16,6 @@
         # Applications
         pikabackup
         virt-manager
-        gnupg
 
         # Users
         jlk
@@ -38,20 +37,6 @@
       ];
       home.stateVersion = "25.11";
     };
-
-    # Exclude KDE Plasma Applications
-    environment.plasma6.excludePackages = with pkgs; [
-      kdePackages.discover
-      kdePackages.elisa
-      kdePackages.kdepim-runtime
-      kdePackages.kmahjongg
-      kdePackages.kmines
-      kdePackages.konversation
-      kdePackages.kpat
-      kdePackages.ksudoku
-      kdePackages.ktorrent
-      mpv
-    ];
 
     # Enable policies for chromium based browsers
     programs.chromium.enable = true;

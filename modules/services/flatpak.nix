@@ -6,10 +6,17 @@
     ];
 
     # Enable & configure flatpak
-    services.flatpak.enable = true;
-    services.flatpak.update.auto = {
-      enable = true;
-      onCalendar = "weekly";
+    services.flatpak = {
+     enable = true;
+
+     update.auto = {
+       enable = true;
+       onCalendar = "weekly";
+     };
+
+     overrides.global ={
+       Context.filesystems = [ "/nix/store:ro" ];
+     };
     };
   };
 }

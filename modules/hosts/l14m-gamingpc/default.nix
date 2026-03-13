@@ -7,8 +7,10 @@
     ] ++ (with config.flake.modules.nixos; [
         # Modules (nixos/flake)
         base
-        shell
         flatpak
+
+        # Desktop Environment
+        hyprland
 
         # Application Groups
         social
@@ -28,7 +30,7 @@
       imports = with config.flake.modules.homeManager; [
         base
 
-        # Testing
+        # Desktop Environment
         hyprland
 
         # Application Groups

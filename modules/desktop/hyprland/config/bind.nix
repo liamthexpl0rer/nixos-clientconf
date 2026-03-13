@@ -7,7 +7,7 @@
         "$mainMod, Super_L, exec, hyprlauncher"
         "$mainMod, M, exec, command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown || hyprctl dispatch exit"
         "$mainMod, C, killactive,"
-        "$mainMod, E, exec, dolphin"
+        "$mainMod, E, exec, kitty --class yazi -e 'yazi'"
         "$mainMod, V, exec,  kitty --class clipse -e 'clipse'"
 
         # Make screenshots

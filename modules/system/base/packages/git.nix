@@ -1,5 +1,4 @@
 topLevel: {
-
   flake.modules.homeManager.base = { config, ... }: {
     programs.git = {
       enable = true;

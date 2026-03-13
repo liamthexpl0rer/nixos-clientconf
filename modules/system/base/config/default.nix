@@ -1,5 +1,5 @@
 {
-  flake.modules.nixos.base = {pkgs, lib, ... }: {
+  flake.modules.nixos.base = {pkgs, ... }: {
     # Bootloader
     boot.loader.systemd-boot = {
       enable = true;
@@ -40,31 +40,6 @@
       LC_TELEPHONE = "de_DE.UTF-8";
       LC_TIME = "de_DE.UTF-8";
     };
-
-    # Enable the KDE Plasma Desktop Environment.
-    services.displayManager.sddm.enable = true;
-    services.desktopManager.plasma6.enable = true;
-
-    # Exclude KDE Plasma Applications
-    environment.plasma6.excludePackages = with pkgs; [
-      kdePackages.discover
-      kdePackages.elisa
-      kdePackages.kdepim-runtime
-      kdePackages.kmahjongg
-      kdePackages.kmines
-      kdePackages.konversation
-      kdePackages.kpat
-      kdePackages.ksudoku
-      kdePackages.ktorrent
-      mpv
-    ];
-
-    # Enable the Hyprland Desktop Environment
-    programs.hyprland = {
-      enable = true;
-      withUWSM = true; # recommended for most users
-    };
-    services.dbus.implementation = lib.mkForce "dbus";
 
     # Configure keymap in X11
     services.xserver.xkb = {

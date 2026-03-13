@@ -6,7 +6,7 @@
         wallpaper = [
           {
             monitor = "";
-            path = "~/Bilder/wallpapers/elitedangerous_sun-behind-planet.png";
+            path = "~/Pictures/wallpapers/elitedangerous_sun-behind-planet.png";
           }
         ];
       };

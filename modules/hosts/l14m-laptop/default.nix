@@ -7,7 +7,6 @@
     ] ++ (with config.flake.modules.nixos; [
         # Modules (nixos/flake)
         base
-        shell
         flatpak
 
         # Application Groups
@@ -24,6 +23,7 @@
     home-manager.users.jlk = {
       imports = with config.flake.modules.homeManager; [
         base
+        plasma
 
         # Application Groups
         dev

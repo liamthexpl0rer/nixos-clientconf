@@ -4,7 +4,6 @@
       enable = true;
       package = pkgs.brave;
       extensions = [
-        { id = "cimiefiiaegbelhefglklhhakcgmhkai"; } # Plasma Integration
         { id = "nngceckbapebfimnlniiiahkandclblb"; } # Bitwarden Password Manager
         { id = "dphilobhebphkdjbpfohgikllaljmgbn"; } # SimpleLogin by Proton
         { id = "mafpmfcccpbjnhfhjnllmmalhifmlcie"; } # Snowflake

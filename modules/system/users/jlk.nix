@@ -21,9 +21,6 @@
           # Office
           protonmail-bridge-gui
 
-          # Other
-          openrgb-with-all-plugins
-
           # Disabled due to errors in the build process (2026-02-05)
           #opencbm
           #vice

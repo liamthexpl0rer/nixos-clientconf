@@ -18,6 +18,7 @@
 
         # Applications
         pikabackup
+        openrgb
         steam
         hytale
         star-citizen
@@ -60,9 +61,6 @@
 
     # Enable policies for chromium based browsers
     programs.chromium.enable = true;
-
-    # Enable OpenRGB (needed for udev rules)
-    services.hardware.openrgb.enable = true;
 
     # This value determines the NixOS release from which the default
     # settings for stateful data, like file locations and database versions

@@ -5,10 +5,13 @@
       bind = [
         # Example binds, see https://wiki.hypr.land/Configuring/Binds/ for more
         "$mainMod, Super_L, exec, hyprlauncher"
-        "$mainMod, M, exec, command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown || hyprctl dispatch exit"
         "$mainMod, C, killactive,"
         "$mainMod, E, exec, kitty --class yazi -e 'yazi'"
         "$mainMod, V, exec,  kitty --class clipse -e 'clipse'"
+
+        # Power and lock options
+        "$mainMod, L, exec, hyprlock"
+        "$mainMod, M, exec, command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown -t 'Shutting down...' --post-cmd 'shutdown -P 0' || hyprctl dispatch exit"
 
         # Make screenshots
         "$mainMod, Print, exec, grimblast copysave area"

@@ -43,6 +43,9 @@
       home.stateVersion = "25.11";
     };
 
+    # Enable Tailscale
+    services.tailscale.enable = true;
+
     # Enable policies for chromium based browsers
     programs.chromium.enable = true;
 

@@ -5,187 +5,181 @@
     };
 
     programs.waybar.style = ''
-      @define-color bar-bg rgba(0, 0, 0, 0);
-      @define-color main-bg #0e0e16;
-      @define-color main-fg #cdd6f4;
-      @define-color wb-act-bg #a6adc8;
-      @define-color wb-act-fg #313244;
-      @define-color wb-hvr-bg #f5c2e7;
-      @define-color wb-hvr-fg #313244;
+      /* ===== ChromeOS Shelf — Waybar Theme ===== */
+      @define-color bg #1A1B20;
+      @define-color text #E3E3E8;
+      @define-color accent #ADFF2F;
+      @define-color warning #FDD663;
+      @define-color critical #F28B82;
+      @define-color charging #81C995;
 
       * {
-        border: none;
-        border-radius: 0px;
-        font-family: "JetBrainsMono Nerd Font";
-        font-weight: bold;
-        font-size: 12px;
-        min-height: 20px;
+          font-family: "Roboto", "JetBrainsMono Nerd Font", sans-serif;
+          font-weight: 500;
+          font-size: 14px;
+          min-height: 0;
       }
 
+      /* ---------- Bar ---------- */
       window#waybar {
-        background: @bar-bg;
+          background-color: alpha(@bg, 0.80);
+          color: @text;
+          border-radius: 24px 24px 0 0;
+          border-top: 1px solid alpha(@text, 0.06);
+          transition-property: background-color;
+          transition-duration: 0.3s;
       }
 
-      tooltip {
-        background: @main-bg;
-        color: @main-fg;
-        border-radius: 7px;
-        border-width: 0px;
+      /* ========== LEFT MODULES ========== */
+
+      /* Workspaces — pill indicators */
+      #workspaces {
+          margin: 6px 4px;
+          padding: 0 6px;
+          border-radius: 16px;
+          background: alpha(@text, 0.06);
       }
 
       #workspaces button {
-        box-shadow: none;
-        text-shadow: none;
-        padding: 0px;
-        border-radius: 9px;
-        margin-top: 3px;
-        margin-bottom: 3px;
-        margin-left: 0px;
-        padding-left: 3px;
-        padding-right: 3px;
-        margin-right: 0px;
-        color: @main-fg;
-        animation: ws_normal 20s ease-in-out 1;
+          all: unset;
+          min-width: 20px;
+          min-height: 8px;
+          margin: 14px 4px;
+          border-radius: 4px;
+          background: alpha(@text, 0.25);
+          transition: all 0.3s ease;
       }
 
-      #workspaces button.active {
-        background: @wb-act-bg;
-        color: @wb-act-fg;
-        margin-left: 3px;
-        padding-left: 12px;
-        padding-right: 12px;
-        margin-right: 3px;
-        animation: ws_active 20s ease-in-out 1;
-        transition: all 0.4s cubic-bezier(0.55, -0.68, 0.48, 1.682);
+      #workspaces button label {
+          font-size: 0px;
+          min-height: 0;
+          margin: 0;
+          padding: 0;
       }
 
       #workspaces button:hover {
-        background: @wb-hvr-bg;
-        color: @wb-hvr-fg;
-        animation: ws_hover 20s ease-in-out 1;
-        transition: all 0.3s cubic-bezier(0.55, -0.68, 0.48, 1.682);
+          background: alpha(@text, 0.40);
       }
 
-      #taskbar button {
-        box-shadow: none;
-        text-shadow: none;
-        padding: 0px;
-        border-radius: 9px;
-        margin-top: 3px;
-        margin-bottom: 3px;
-        margin-left: 0px;
-        padding-left: 3px;
-        padding-right: 3px;
-        margin-right: 0px;
-        color: @wb-color;
-        animation: tb_normal 20s ease-in-out 1;
+      #workspaces button.active,
+      #workspaces button.active:hover {
+          min-width: 8px;
+          border-radius: 50%;
+          background: @accent;
       }
 
-      #taskbar button.active {
-        background: @wb-act-bg;
-        color: @wb-act-color;
-        margin-left: 3px;
-        padding-left: 12px;
-        padding-right: 12px;
-        margin-right: 3px;
-        animation: tb_active 20s ease-in-out 1;
-        transition: all 0.4s cubic-bezier(0.55, -0.68, 0.48, 1.682);
+      /* ========== CENTER MODULE ========== */
+
+      /* ----- Date pill (standalone) ----- */
+      #custom-date {
+          padding: 1px 16px 0;
+          margin: 6px 4px;
+          border-radius: 18px;
+          background: alpha(@text, 0.08);
+          color: @text;
+          font-size: 14px;
       }
 
-      #taskbar button:hover {
-        background: @wb-hvr-bg;
-        color: @wb-hvr-color;
-        animation: tb_hover 20s ease-in-out 1;
-        transition: all 0.3s cubic-bezier(0.55, -0.68, 0.48, 1.682);
+      #custom-date:hover {
+          background: alpha(@text, 0.12);
       }
 
-      #tray menu * {
-        min-height: 16px;
+      /* ========== RIGHT MODULES ========== */
+
+      /* System tray */
+      #tray {
+          padding: 0 8px;
+          margin: 8px 4px;
       }
 
-      #tray menu separator {
-        min-height: 10px;
+      #tray > .passive {
+          -gtk-icon-effect: dim;
       }
 
-      #backlight,
-      #battery,
-      #bluetooth,
-      #custom-cliphist,
-      #clock,
-      #custom-cpuinfo,
-      #cpu,
-      #custom-gpuinfo,
-      #idle_inhibitor,
-      #custom-keybindhint,
-      #language,
-      #memory,
-      #mpris,
-      #network,
-      #custom-notifications,
-      #custom-power,
+      #tray > .needs-attention {
+          -gtk-icon-effect: highlight;
+      }
+
+      /* ----- Notification bell (standalone pill) ----- */
+      #custom-notifications {
+          padding: 1px 14px 0;
+          margin: 6px 4px;
+          border-radius: 18px;
+          background: alpha(@text, 0.08);
+          color: @text;
+          font-size: 14px;
+          transition: all 0.2s ease;
+      }
+
+      #custom-notifications:hover {
+          background: alpha(@text, 0.12);
+      }
+
+      #custom-notifications.has-notifs {
+          color: @text;
+      }
+
+      /* ----- System status pill group: clock | audio | net | bt | battery/power ----- */
       #pulseaudio,
-      #custom-spotify,
-      #taskbar,
-      #custom-theme,
-      #tray,
-      #custom-updates,
-      #custom-wallchange,
-      #custom-wbar,
-      #window,
-      #workspaces,
-      #custom-l_end,
-      #custom-r_end,
-      #custom-sl_end,
-      #custom-sr_end,
-      #custom-rl_end,
-      #custom-rr_end {
-        color: @main-fg;
-        background: @main-bg;
-        opacity: 1;
-        margin: 4px 0px 4px 0px;
-        padding-left: 4px;
-        padding-right: 4px;
+      #network,
+      #bluetooth,
+      #battery,
+      #custom-power {
+          padding: 1px 10px 0;
+          margin-top: 6px;
+          margin-bottom: 6px;
+          background: alpha(@text, 0.08);
+          color: @text;
+          transition: background 0.2s ease;
       }
 
-      #workspaces,
-      #taskbar {
-        padding: 0px;
+      #pulseaudio:hover,
+      #network:hover,
+      #bluetooth:hover,
+      #battery:hover,
+      #custom-power:hover {
+          background: alpha(@text, 0.12);
       }
 
-      #custom-r_end {
-        border-radius: 0px 21px 21px 0px;
-        margin-right: 9px;
-        padding-right: 3px;
+      /* First in group — left rounded */
+      #network {
+          border-radius: 18px 0 0 18px;
+          padding-left: 14px;
+          font-weight: 700;
       }
 
-      #custom-l_end {
-        border-radius: 21px 0px 0px 21px;
-        margin-left: 9px;
-        padding-left: 3px;
+      /* Last in group — right rounded (battery on laptop, custom-power on desktop — mutually exclusive) */
+      #battery,
+      #custom-power {
+          border-radius: 0 18px 18px 0;
+          padding-right: 14px;
+          margin-right: 6px;
       }
 
-      #custom-sr_end {
-        border-radius: 0px;
-        margin-right: 9px;
-        padding-right: 3px;
+      /* ========== STATE VARIANTS ========== */
+
+      #battery.warning {
+          color: @warning;
       }
 
-      #custom-sl_end {
-        border-radius: 0px;
-        margin-left: 9px;
-        padding-left: 3px;
+      #battery.critical {
+          color: @critical;
       }
 
-      #custom-rr_end {
-        border-radius: 0px 7px 7px 0px;
-        margin-right: 9px;
-        padding-right: 3px;
+      #battery.charging {
+          color: @charging;
       }
 
-      #custom-rl_end {
-        border-radius: 7px 0px 0px 7px;
-        margin-left: 9px;
-        padding-left: 3px;
+      #network.disconnected {
+          color: alpha(@text, 0.40);
+      }
+
+      #bluetooth.disabled {
+          color: alpha(@text, 0.30);
+      }
+
+      #pulseaudio.muted {
+          color: alpha(@text, 0.40);
       }
     '';
   };

@@ -9,12 +9,16 @@
         base
         flatpak
 
+        # Desktop Environment (plasma and/or hyprland)
+        plasma
+
         # Application Groups
         office
 
         # Applications
         pikabackup
         virt-manager
+        # packettracer # .deb file needs to be downloaded first!
 
         # Users
         jlk
@@ -23,6 +27,8 @@
     home-manager.users.jlk = {
       imports = with config.flake.modules.homeManager; [
         base
+
+        # Desktop Environment (plasma and/or hyprland)
         plasma
 
         # Application Groups
@@ -31,7 +37,6 @@
         # Single Applications
         wine
         brave
-        packettracer
         nitrokey-app2
         filezilla
       ];

@@ -4,6 +4,7 @@
     services.gnome.gnome-keyring.enable = true;
 
     # Install fonts
+    fonts.fontDir.enable = true;
     fonts.packages = builtins.filter lib.attrsets.isDerivation (builtins.attrValues pkgs.nerd-fonts);
 
     # Enable the Hyprland Desktop Environment

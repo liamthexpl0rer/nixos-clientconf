@@ -1,21 +1,8 @@
 {
   flake.modules.nixos.pikabackup = { pkgs, ... }: {
     environment.systemPackages = with pkgs; [
-      gnome.gvfs
+      pika-backup
     ];
-
-    # Install flatpak packages
-    services.flatpak.packages = [
-        "org.gnome.World.PikaBackup"
-    ];
-
-    # Flatpak overrides
-    services.flatpak.overrides = {
-      "org.gnome.World.PikaBackup".Context = {
-        filesystems = [
-          "host-etc:ro"
-        ];
-      };
-    };
+    services.gvfs.enable = true;
   };
 }

@@ -1,5 +1,9 @@
 {
-  flake.modules.homeManager.hyprland = {
+  flake.modules.homeManager.hyprland = { pkgs, ... }: {
+    home.packages = with pkgs; [
+      pavucontrol
+    ];
+
     programs.waybar.settings = {
       mainBar = {
         position = "top";
@@ -106,8 +110,8 @@
           format-icons = {
             headphone = "󱡏";
             hands-free = "󱡏";
-            headset = "󱡏";
-            default = [ "" ];
+            headset = "󰋎";
+            default = [ "" ];
           };
           tooltip = false;
         };

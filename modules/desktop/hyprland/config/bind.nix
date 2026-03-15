@@ -10,14 +10,11 @@
         "$mainMod, C, killactive,"
         "$mainMod, E, exec, kitty --class yazi -e 'yazi'"
         "$mainMod, V, exec,  kitty --class clipse -e 'clipse'"
+        "$mainMod, Print, exec, grimblast copysave screen"
 
         # Power and lock options
         "$mainMod, L, exec, hyprlock"
         "$mainMod, M, exec, command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown -t 'Shutting down...' --post-cmd 'shutdown -P 0' || hyprctl dispatch exit"
-
-        # Make screenshots
-        "$mainMod, Print, exec, grimblast copysave area"
-        ", Print, exec, grimblast copysave screen"
 
         # Move focus with mainMod + arrow keys
         "$mainMod, left, movefocus, l"
@@ -40,6 +37,10 @@
         "$mainMod, 8, workspace, 8"
         "$mainMod, 9, workspace, 9"
         "$mainMod, 0, workspace, 10"
+      ];
+      binds = [
+        # Make an screenshot from an area
+        "Super_L&Shift_L, S, exec, grimblast copysave area"
       ];
       bindm = [
         # Move/resize windows with mainMod + LMB/RMB and dragging

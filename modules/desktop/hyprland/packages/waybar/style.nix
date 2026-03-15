@@ -142,7 +142,7 @@
       }
 
       /* First in group — left rounded */
-      #network {
+      #pulseaudio {
           border-radius: 18px 0 0 18px;
           padding-left: 14px;
           font-weight: 700;

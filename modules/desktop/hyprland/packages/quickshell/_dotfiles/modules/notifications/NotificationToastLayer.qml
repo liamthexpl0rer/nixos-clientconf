@@ -30,25 +30,25 @@ Scope {
     // ── Overlay window ────────────────────────────────────────────────────
     PanelWindow {
         id: toastWin
-        visible:              toastModel.count > 0
-        color:                "transparent"
-        exclusionMode:        ExclusionMode.Ignore
-        WlrLayershell.layer:          WlrLayer.Overlay
-        WlrLayershell.namespace:      "quickshell:notifications-toast"
-        WlrLayershell.keyboardFocus:  WlrKeyboardFocus.None
+        visible: toastModel.count > 0
+        color: "transparent"
+        exclusionMode: ExclusionMode.Ignore
+        WlrLayershell.layer: WlrLayer.Overlay
+        WlrLayershell.namespace: "quickshell:notifications-toast"
+        WlrLayershell.keyboardFocus: WlrKeyboardFocus.None
 
         // Anchor only top+right so the window doesn't cover the full screen
-        anchors.top:   true
+        anchors.top: true
         anchors.right: true
-        width:  400
-        height: toastCol.implicitHeight + 40
+        implicitWidth: 400
+        implicitHeight: toastCol.implicitHeight + (Root.Theme.shelfHeight + Root.Theme.spacingLarge) + Root.Theme.spacingLarge
 
         Column {
             id: toastCol
             anchors {
                 top:         parent.top
                 right:       parent.right
-                topMargin:   Root.Theme.spacingLarge + 4
+                topMargin:   Root.Theme.shelfHeight + Root.Theme.spacingLarge
                 rightMargin: Root.Theme.spacingLarge
             }
             spacing: Root.Theme.spacingSmall

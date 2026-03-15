@@ -12,7 +12,7 @@
     };
 
     programs.rsi-launcher = {
-    # Enables the star citizen module
+      # Enables the star citizen module
       enable = true;
 
       location = "/mnt/outsource/exthome/Games/star-citizen/";

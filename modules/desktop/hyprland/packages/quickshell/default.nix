@@ -1,5 +1,7 @@
 {
-  flake.modules.homeManager.hyprland = { config, ... }: {
+  flake.modules.homeManager.hyprland = { config, pkgs, ... }: {
+    home.packages = [ pkgs.brightnessctl ];
+
     programs.quickshell = {
       enable = true;
       systemd.enable = true;

@@ -8,7 +8,7 @@
       /* ===== ChromeOS Shelf — Waybar Theme ===== */
       @define-color bg #1A1B20;
       @define-color text #E3E3E8;
-      @define-color accent #ADFF2F;
+      @define-color accent #7EC996;
       @define-color warning #FDD663;
       @define-color critical #F28B82;
       @define-color charging #81C995;
@@ -24,7 +24,7 @@
       window#waybar {
           background-color: alpha(@bg, 0.80);
           color: @text;
-          border-radius: 24px 24px 0 0;
+          border-radius: 24px 24px 24px 24px;
           border-top: 1px solid alpha(@text, 0.06);
           transition-property: background-color;
           transition-duration: 0.3s;

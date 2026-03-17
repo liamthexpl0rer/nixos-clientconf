@@ -10,15 +10,15 @@
         flatpak
 
         # Desktop Environment (plasma and/or hyprland)
-        plasma
+        hyprland
 
         # Application Groups
         office
+	social
 
         # Applications
         pikabackup
         virt-manager
-        # packettracer # .deb file needs to be downloaded first!
 
         # Users
         jlk
@@ -29,7 +29,7 @@
         base
 
         # Desktop Environment (plasma and/or hyprland)
-        plasma
+        hyprland
 
         # Application Groups
         dev
@@ -38,6 +38,7 @@
         wine
         brave
         nitrokey-app2
+        packettracer # .deb file needs to be downloaded first!
         filezilla
       ];
       home.stateVersion = "25.11";

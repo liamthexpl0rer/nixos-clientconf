@@ -4,7 +4,7 @@
       bind
       tree
       unzip
-      gnupg
+      htop
     ];
   };
 }

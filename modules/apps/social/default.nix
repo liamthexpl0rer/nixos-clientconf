@@ -2,11 +2,12 @@
   flake.modules.nixos.social = { pkgs, ... }: {
     environment.systemPackages = with pkgs; [
       stoat-desktop
+      element-desktop
     ];
 
     # Install flatpak packages
     services.flatpak.packages = [
-      "im.fluffychat.Fluffychat"
+      "info.mumble.Mumble"
       "dev.vencord.Vesktop"
       "com.obsproject.Studio"
     ];

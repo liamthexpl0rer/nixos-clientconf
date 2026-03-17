@@ -1,10 +1,5 @@
 {
   flake.modules.nixos.base = {pkgs, ... }: {
-    imports = [
-      # Include the results of the hardware scan.
-      /etc/nixos/hardware-configuration.nix
-    ];
-
     # Bootloader
     boot.loader.systemd-boot = {
       enable = true;
@@ -45,10 +40,6 @@
       LC_TELEPHONE = "de_DE.UTF-8";
       LC_TIME = "de_DE.UTF-8";
     };
-
-    # Enable the KDE Plasma Desktop Environment.
-    services.displayManager.sddm.enable = true;
-    services.desktopManager.plasma6.enable = true;
 
     # Configure keymap in X11
     services.xserver.xkb = {

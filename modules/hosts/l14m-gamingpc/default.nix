@@ -1,11 +1,16 @@
 { config, pkgs, ... }: {
 
-  flake.modules.nixos."hosts/jlk-gamingpc" = { pkgs, ... }: {
-    imports = with config.flake.modules.nixos; [
+  flake.modules.nixos."hosts/l14m-gamingpc" = { pkgs, ... }: {
+    imports = [
+      # Include the results of the hardware scan.
+      ./_hardware-configuration.nix
+    ] ++ (with config.flake.modules.nixos; [
         # Modules (nixos/flake)
         base
-        shell
         flatpak
+
+        # Desktop Environment
+        hyprland
 
         # Application Groups
         social
@@ -13,21 +18,33 @@
 
         # Applications
         pikabackup
+        openrgb
         steam
         hytale
+        star-citizen
 
         # Users
         jlk
-    ];
+    ]);
 
     home-manager.users.jlk = {
       imports = with config.flake.modules.homeManager; [
+        base
+
+        # Desktop Environment
+        hyprland
+
         # Application Groups
         dev
 
         # Single Applications
         wine
-        browser
+        brave
+        packettracer
+        nitrokey-app2
+        easyeffects
+        r2modman
+        filezilla
       ];
       home.stateVersion = "25.11";
     };
@@ -42,25 +59,8 @@
       ];
     };
 
-    # Exclude KDE Plasma Applications
-    environment.plasma6.excludePackages = with pkgs; [
-      kdePackages.discover
-      kdePackages.elisa
-      kdePackages.kdepim-runtime
-      kdePackages.kmahjongg
-      kdePackages.kmines
-      kdePackages.konversation
-      kdePackages.kpat
-      kdePackages.ksudoku
-      kdePackages.ktorrent
-      mpv
-    ];
-
     # Enable policies for chromium based browsers
     programs.chromium.enable = true;
-
-    # Enable OpenRGB (needed for udev rules)
-    services.hardware.openrgb.enable = true;
 
     # This value determines the NixOS release from which the default
     # settings for stateful data, like file locations and database versions

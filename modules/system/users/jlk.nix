@@ -4,7 +4,7 @@
       git = {
         email = "liamthexpl0rer@pm.me";
         username = "liamthexpl0rer";
-        key = "";
+        signingkey = "76337F2CA1CB537D";
       };
     };
 
@@ -21,13 +21,11 @@
           # Office
           protonmail-bridge-gui
 
-          # Other
-          openrgb-with-all-plugins
-
           # Disabled due to errors in the build process (2026-02-05)
           #opencbm
           #vice
         ];
+        initialPassword = "initpw";
       };
     };
   };

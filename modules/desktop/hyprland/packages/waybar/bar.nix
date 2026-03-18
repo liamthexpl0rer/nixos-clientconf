@@ -23,6 +23,7 @@
           "network"
           "bluetooth"
           "battery"
+          "battery#charging"
           "custom/power"
         ];
         "custom/notifications" = {
@@ -71,12 +72,12 @@
         battery = {
           full-at = 95;
           states = {
-            warning = 35;
+            warning = 30;
             critical = 10;
           };
           format = "{icon}";
           format-plugged = "";
-          format-charging = "󰂄";
+          format-charging = "";
           format-icons = [
             "󰂎"
             "󰁺"
@@ -89,6 +90,31 @@
             "󰂁"
             "󰂂"
             "󰁹"
+          ];
+          on-click = "qs ipc call controlcenter toggle";
+          tooltip = false;
+        };
+        "battery#charging" = {
+          full-at = 95;
+          states = {
+            warning = 30;
+            critical = 10;
+          };
+          format = "";
+          format-plugged = "󰂄";
+          format-charging = "{icon}";
+          format-icons = [
+            "󰢟"
+            "󰢜"
+            "󰂆"
+            "󰂇"
+            "󰂈"
+            "󰢝"
+            "󰂉"
+            "󰢞"
+            "󰂊"
+            "󰂋"
+            "󰂅"
           ];
           on-click = "qs ipc call controlcenter toggle";
           tooltip = false;

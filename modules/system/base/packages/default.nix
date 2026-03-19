@@ -7,4 +7,11 @@
       htop
     ];
   };
+  flake.modules.homeManager.base = { pkgs, ... }: {
+    home.packages = with pkgs; [
+      vlc
+      monero-gui
+      protonvpn-gui
+    ];
+  };
 }

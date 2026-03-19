@@ -40,7 +40,7 @@
       ];
       binds = [
         # Make an screenshot from an area
-        "Super_L&Shift_L, S, exec, grimblast copysave area"
+        "$mainMod, Shift_L&S, exec, grimblast copysave area"
       ];
       bindm = [
         # Move/resize windows with mainMod + LMB/RMB and dragging

@@ -17,6 +17,7 @@
 	social
 
         # Applications
+        matrix
         pikabackup
         virt-manager
 

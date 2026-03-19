@@ -13,12 +13,13 @@
         hyprland
 
         # Application Groups
-        social
+        social-gaming
         office
 
         # Applications
         pikabackup
         openrgb
+        obs
         steam
         hytale
         star-citizen
@@ -40,6 +41,7 @@
         # Single Applications
         wine
         brave
+        matrix
         packettracer
         nitrokey-app2
         easyeffects

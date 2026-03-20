@@ -14,10 +14,8 @@
 
         # Application Groups
         office
-	social
 
         # Applications
-        matrix
         pikabackup
         virt-manager
 
@@ -34,10 +32,12 @@
 
         # Application Groups
         dev
+        office
 
         # Single Applications
         wine
         brave
+        matrix
         nitrokey-app2
         packettracer # .deb file needs to be downloaded first!
         filezilla

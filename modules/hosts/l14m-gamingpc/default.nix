@@ -37,6 +37,7 @@
 
         # Application Groups
         dev
+        office
 
         # Single Applications
         wine

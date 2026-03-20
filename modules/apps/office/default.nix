@@ -7,4 +7,10 @@
       "org.mozilla.Thunderbird"
     ];
   };
+
+  flake.modules.homeManager.office = { pkgs, ... }: {
+    home.packages = with pkgs; [
+      tutanota-desktop
+    ];
+  };
 }

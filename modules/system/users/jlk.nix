@@ -2,7 +2,7 @@
   flake = {
     meta.users.jlk = {
       git = {
-        email = "liamthexpl0rer@pm.me";
+        email = "liamthexpl0rer@l14mx.de";
         username = "liamthexpl0rer";
         signingkey = "76337F2CA1CB537D";
       };

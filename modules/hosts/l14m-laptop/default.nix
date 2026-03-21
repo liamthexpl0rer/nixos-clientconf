@@ -14,6 +14,7 @@
 
         # Application Groups
         office
+        social
 
         # Applications
         pikabackup
@@ -37,7 +38,6 @@
         # Single Applications
         wine
         brave
-        matrix
         nitrokey-app2
         packettracer # .deb file needs to be downloaded first!
         filezilla

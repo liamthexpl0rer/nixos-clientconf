@@ -15,6 +15,7 @@
         # Application Groups
         social-gaming
         office
+        social
 
         # Applications
         pikabackup
@@ -42,7 +43,6 @@
         # Single Applications
         wine
         brave
-        matrix
         packettracer
         nitrokey-app2
         easyeffects

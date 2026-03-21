@@ -12,19 +12,8 @@
     modules.nixos.jlk = { pkgs, ... }: {
       users.users.jlk = {
         isNormalUser = true;
-        description = "JLK";
+        description = "L14m";
         extraGroups = [ "networkmanager" "wheel" ];
-        packages = with pkgs; [
-          # Essential
-          kdePackages.kate
-
-          # Office
-          protonmail-bridge-gui
-
-          # Disabled due to errors in the build process (2026-02-05)
-          #opencbm
-          #vice
-        ];
         initialPassword = "initpw";
       };
     };

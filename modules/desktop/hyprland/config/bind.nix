@@ -12,6 +12,9 @@
         "$mainMod, V, exec,  kitty --class clipse -e 'clipse'"
         "$mainMod, Print, exec, grimblast copysave screen"
 
+        # Switch to fullscreen
+        "$mainMod, F, fullscreen"
+
         # Power and lock options
         "$mainMod, L, exec, hyprlock"
         "$mainMod, M, exec, command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown -t 'Shutting down...' --post-cmd 'shutdown -P 0' || hyprctl dispatch exit"

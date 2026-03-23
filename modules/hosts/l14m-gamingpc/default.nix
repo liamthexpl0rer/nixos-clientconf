@@ -40,9 +40,13 @@
         dev
         office
 
+        # Elite Dangerous Mods
+        ed-tools
+
         # Single Applications
         wine
         brave
+        trucky
         packettracer
         nitrokey-app2
         easyeffects

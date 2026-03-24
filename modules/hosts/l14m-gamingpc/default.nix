@@ -20,6 +20,7 @@
         # Applications
         pikabackup
         openrgb
+        docker
         obs
         steam
         hytale
@@ -37,20 +38,23 @@
         hyprland
 
         # Application Groups
-        dev
         office
 
-        # Elite Dangerous Mods
+        # Gaming Applications
+        trucky
         ed-tools
+        r2modman
+
+        # Development Tools
+        dev
+        nodejs
 
         # Single Applications
         wine
         brave
-        trucky
         packettracer
         nitrokey-app2
         easyeffects
-        r2modman
         filezilla
       ];
       home.stateVersion = "25.11";

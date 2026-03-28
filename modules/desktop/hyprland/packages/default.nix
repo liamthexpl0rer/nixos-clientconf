@@ -1,5 +1,5 @@
 {
-  flake.modules.homeManager.hyprland = { pkgs, ... }: {
+  flake.modules.homeManager.hyprland = {
     programs.kitty.enable = true;
     services.hyprpolkitagent.enable = true;
   };

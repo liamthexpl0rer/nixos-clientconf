@@ -8,7 +8,7 @@
         # Example binds, see https://wiki.hypr.land/Configuring/Binds/ for more
         "$mainMod, Super_L, exec, hyprlauncher"
         "$mainMod, C, killactive,"
-        "$mainMod, E, exec, kitty --class yazi -e 'yazi'"
+        "$mainMod, E, exec, nautilus"
         "$mainMod, V, exec,  kitty --class clipse -e 'clipse'"
         "$mainMod, Print, exec, grimblast copysave screen"
 

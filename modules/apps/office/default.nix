@@ -5,6 +5,7 @@
       "org.onlyoffice.desktopeditors"
       "md.obsidian.Obsidian"
       "org.mozilla.Thunderbird"
+      "io.anytype.anytype"
     ];
   };
 

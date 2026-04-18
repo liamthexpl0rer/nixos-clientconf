@@ -9,7 +9,7 @@
         "$mainMod, Super_L, exec, hyprlauncher"
         "$mainMod, C, killactive,"
         "$mainMod, E, exec, nautilus"
-        "$mainMod, V, exec,  kitty --class clipse -e 'clipse'"
+        "$mainMod, V, exec,  cursor-clip"
         "$mainMod, Print, exec, grimblast copysave screen"
 
         # Switch to fullscreen

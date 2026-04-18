@@ -4,6 +4,6 @@
       inputs.self.overlays.default
     ];
 
-    home.packages = [ pkgs.local.trucky ];
+    home.packages = [ pkgs.trucky ];
   };
 }

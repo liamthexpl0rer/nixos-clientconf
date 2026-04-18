@@ -10,7 +10,7 @@
         flatpak
 
         # Desktop Environment (plasma and/or hyprland)
-        hyprland
+        plasma
 
         # Application Groups
         office
@@ -29,7 +29,7 @@
         base
 
         # Desktop Environment (plasma and/or hyprland)
-        hyprland
+        plasma
 
         # Application Groups
         dev

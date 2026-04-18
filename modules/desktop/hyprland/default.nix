@@ -15,6 +15,7 @@
     services.dbus.implementation = lib.mkForce "dbus";
   };
 
+  # Enable the home manager module
   flake.modules.homeManager.hyprland =  { pkgs, ... }: {
     wayland.windowManager.hyprland = {
       enable = true;

@@ -7,9 +7,6 @@
     };
     boot.loader.efi.canTouchEfiVariables = true;
 
-    # Enable plymouth
-    boot.plymouth.enable = true;
-
     # Use latest kernel.
     boot.kernelPackages = pkgs.linuxPackages_latest;
 

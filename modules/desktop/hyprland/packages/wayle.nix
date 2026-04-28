@@ -10,12 +10,17 @@
             format = "%d.%m.%y  %H:%M:%S";
             icon-show = false;
           };
-          media.format = "{{ artist }}";
+          media = {
+            format = "{{ artist }}";
+            icon-type = "default";
+          };
           window-title.format = "{{ app }}";
 
+          volume.label-show = false;
           battery.label-show = false;
           network.label-show = false;
           bluetooth.label-show = false;
+          notification.label-show = false;
         };
 
         # Configure style

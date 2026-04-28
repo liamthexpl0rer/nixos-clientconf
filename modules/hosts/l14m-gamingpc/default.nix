@@ -20,6 +20,7 @@
         # Applications
         pikabackup
         openrgb
+        pgadmin # temporary
         docker
         obs
         steam
@@ -47,7 +48,6 @@
 
         # Development Tools
         dev
-        nodejs
 
         # Single Applications
         wine

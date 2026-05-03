@@ -19,9 +19,8 @@
 
         # Applications
         pikabackup
+        rustdesk
         openrgb
-        pgadmin # temporary
-        docker
         obs
         steam
         hytale

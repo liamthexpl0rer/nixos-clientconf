@@ -4,41 +4,80 @@
       enable = true;
 
       settings = {
+        # Disable wallpaper engine
+        wallpaper.engine-enabled = false;
+
+        # Configure style
+        styling.palette = {
+          bg = "#16161e";
+          fg = "#ffffff";
+          primary = "#ffffff";
+          surface = "#1a1b26";
+        };
+
         # Configure modules
         modules = {
           clock = {
+            label-color = "#ffffff";
             format = "%d.%m.%y  %H:%M:%S";
             icon-show = false;
           };
           media = {
             format = "{{ artist }}";
-            icon-type = "default";
+            icon-color = "#ffffff";
+            label-color = "#ffffff";
+            icon-type = "spinning-disc";
           };
-          window-title.format = "{{ app }}";
-
-          volume.label-show = false;
-          battery.label-show = false;
-          network.label-show = false;
-          bluetooth.label-show = false;
-          notification.label-show = false;
-        };
-
-        # Configure style
-        styling.palette = {
-          bg = "#16161e";
-          blue = "#7dcfff";
-          elevated = "#202230";
-          fg = "#c0caf5";
-          fg-muted = "#a9b1d6";
-          green = "#9ece6a";
-          primary = "#7aa2f7";
-          red = "#f7768e";
-          surface = "#1a1b26";
-          yellow = "#e0af68";
+          volume = {
+            label-show = false;
+            icon-color = "#ffffff";
+          };
+          network = {
+            label-show = false;
+            icon-color = "#ffffff";
+          };
+          bluetooth = {
+            icon-color = "#ffffff";
+            label-show = false;
+          };
+          battery = {
+            icon-color = "#ffffff";
+            label-show = false;
+          };
+          window-title = {
+            format = "{{ app }}";
+            icon-color = "#ffffff";
+            label-color = "#ffffff";
+          };
+          hyprland-workspaces = {
+            monitor-specific = false;
+            active-indicator = "underline";
+            active-color = "#ffffff";
+          };
+          dashboard = {
+            icon-color = "#ffffff";
+            dropdown-lock-command = "hyprlock";
+            dropdown-logout-command = "hyprshutdown -t 'Logging out...' --post-cmd 'hyprctl dispatch exit'";
+            dropdown-reboot-command = "hyprshutdown -t 'Restarting...' --post-cmd 'reboot'";
+            dropdown-poweroff-command = "hyprshutdown -t 'Shutting down...' --post-cmd 'shutdown -P 0'";
+          };
+          notification = {
+            label-show = false;
+            icon-color = "#ffffff";
+          };
         };
 
         # Configure bar
         bar = {
+          scale = 0.90;
+          padding = 0;
+          module-gap = 0;
+          button-variant = "basic";
+          button-bg-opacity = 0;
+          background-opacity = 0;
+          location = "top";
+
+          # Configure Layout
           layout = [{
             monitor = "*";
             left = [
@@ -51,7 +90,6 @@
             ];
             right = [
               "systray"
-              "cava"
               "media"
               "volume"
               "network"
@@ -60,18 +98,6 @@
               "notifications"
             ];
           }];
-          location = "top";
-        };
-
-        # Configure dashboard menu
-        menus.dashboard = {
-          controls.enabled = false;
-          directories.enabled = false;
-          powermenu = {
-            logout = "hyprshutdown -t 'Logging out...' --post-cmd 'hyprctl dispatch exit'";
-            reboot = "hyprshutdown -t 'Restarting...' --post-cmd 'reboot'";
-            shutdown = "hyprshutdown -t 'Shutting down...' --post-cmd 'shutdown -P 0'";
-          };
         };
       };
     };

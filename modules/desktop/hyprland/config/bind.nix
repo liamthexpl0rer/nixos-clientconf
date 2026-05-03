@@ -10,7 +10,11 @@
         "$mainMod, C, killactive,"
         "$mainMod, E, exec, kitty --class yazi -e 'yazi'"
         "$mainMod, V, exec,  cursor-clip"
+
+        # Make an screenshot
+        "$mainMod Shift_L, S, exec, grimblast copysave area"
         "$mainMod, Print, exec, grimblast copysave screen"
+        ", Print, exec, grimblast copysave active"
 
         # Switch to fullscreen
         "$mainMod, F, fullscreen"
@@ -40,10 +44,6 @@
         "$mainMod, 8, workspace, 8"
         "$mainMod, 9, workspace, 9"
         "$mainMod, 0, workspace, 10"
-      ];
-      binds = [
-        # Make an screenshot from an area
-        "$mainMod, Shift_L&S, exec, grimblast copysave area"
       ];
       bindm = [
         # Move/resize windows with mainMod + LMB/RMB and dragging

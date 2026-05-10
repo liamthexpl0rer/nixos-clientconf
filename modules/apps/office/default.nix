@@ -7,4 +7,10 @@
       "io.anytype.anytype"
     ];
   };
+  flake.modules.homeManager.office = {
+    services.nextcloud-client = {
+        enable = true;
+        startInBackground = true;
+    };
+  };
 }

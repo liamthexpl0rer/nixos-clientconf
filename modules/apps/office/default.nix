@@ -7,7 +7,11 @@
       "io.anytype.anytype"
     ];
   };
-  flake.modules.homeManager.office = {
+  flake.modules.homeManager.office = { pkgs, ... }: {
+    home.packages = with pkgs; [
+        birdtray
+    ];
+
     services.nextcloud-client = {
         enable = true;
         startInBackground = true;

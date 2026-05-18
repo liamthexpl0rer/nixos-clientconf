@@ -10,9 +10,6 @@
     # Use latest kernel.
     boot.kernelPackages = pkgs.linuxPackages_latest;
 
-    # Automatic Updates
-    system.autoUpgrade.enable = true;
-
     # Automatic garbage collection
     nix.gc = {
       automatic = true;

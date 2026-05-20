@@ -22,8 +22,11 @@
         rustdesk
         openrgb
         obs
+
+        # Gaming
         steam
         hytale
+        minecraft
         star-citizen
 
         # Users
@@ -42,6 +45,7 @@
 
         # Gaming Applications
         trucky
+        kocity
         ed-tools
         r2modman
 

@@ -18,6 +18,7 @@
 
         # Applications
         pikabackup
+        minecraft
         virt-manager
 
         # Users
@@ -38,7 +39,6 @@
         # Single Applications
         wine
         brave
-        minecraft
         nitrokey-app2
         packettracer # .deb file needs to be downloaded first!
         filezilla

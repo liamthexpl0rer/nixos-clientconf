@@ -38,6 +38,7 @@
         # Single Applications
         wine
         brave
+        minecraft
         nitrokey-app2
         packettracer # .deb file needs to be downloaded first!
         filezilla

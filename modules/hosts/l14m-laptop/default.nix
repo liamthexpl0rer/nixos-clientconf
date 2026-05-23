@@ -18,6 +18,7 @@
 
         # Applications
         pikabackup
+        minecraft
         virt-manager
 
         # Users

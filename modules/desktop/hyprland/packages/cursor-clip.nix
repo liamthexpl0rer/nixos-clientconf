@@ -6,7 +6,7 @@
         (lib.generators.mkLuaInline ''
           function()
             hl.exec_cmd("cursor-clip --daemon")
-	  end
+	        end
         '')
       ];
     };

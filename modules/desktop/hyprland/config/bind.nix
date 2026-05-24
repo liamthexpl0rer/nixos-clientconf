@@ -15,7 +15,7 @@
       {
       bind = [
         # Main binds
-        (b "Super_L" "hl.dsp.exec_cmd(\"hyprlauncher\")")
+        (b "SUPER + Super_L" "hl.dsp.exec_cmd(\"hyprlauncher\")")
         (b "SUPER + C" "hl.dsp.window.close()")
         (b "SUPER + F" "hl.dsp.window.fullscreen()")
         (b "SUPER + E" "hl.dsp.exec_cmd(\"kitty --class yazi -e 'yazi'\")")

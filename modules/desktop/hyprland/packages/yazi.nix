@@ -1,8 +1,9 @@
 {
   flake.modules.homeManager.hyprland = { pkgs, ... }: {
-    wayland.windowManager.hyprland.settings = {
-      windowrule = [ "float on, match:class yazi" ];
-    };
+    wayland.windowManager.hyprland.settings.window_rule = [{
+      match.class = "yazi";
+      float = true;
+    }];
 
     programs.yazi = {
       enable = true;

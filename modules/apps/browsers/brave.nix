@@ -17,8 +17,9 @@
       ];
     };
 
-    wayland.windowManager.hyprland.settings.windowrule = [
-      "float on, match:title _crx_nngceckbapebfimnlniiiahkandclblb"
-    ];
+    wayland.windowManager.hyprland.settings.window_rule = [{
+      match.title = "_crx_nngceckbapebfimnlniiiahkandclblb";
+      float = true;
+    }];
   };
 }

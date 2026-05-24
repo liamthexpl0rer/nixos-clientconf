@@ -1,11 +1,9 @@
 {
   flake.modules.homeManager.hyprland = { pkgs, ... }: {
-    wayland.windowManager.hyprland.settings = {
-      env = [
-        "HYPRCURSOR_THEME,macOS"
-        "HYPRCURSOR_SIZE,24"
-      ];
-    };
+    wayland.windowManager.hyprland.settings.env = [
+      { _args = [ "HYPRCURSOR_THEME" "macOS" ]; }
+      { _args = [ "HYPRCURSOR_SIZE" "24" ]; }
+    ];
 
     home.pointerCursor = {
       hyprcursor.enable = true;

@@ -1,7 +1,9 @@
 {
-  flake.modules.homeManager.hyprland = {
-    wayland.windowManager.hyprland.settings.workspace = [
-      "f[-1], gapsout:2, gapsin:2"
-    ];
+  flake.modules.homeManager.hyprland = { lib, ... }: {
+    wayland.windowManager.hyprland.settings.workspace_rule = [{
+      workspace = "f[-1]";
+      gaps_out = 2;
+      gaps_in = 2;
+    }];
   };
 }

@@ -1,70 +1,72 @@
 {
-  flake.modules.homeManager.hyprland = { pkgs, ... }: {
+  flake.modules.homeManager.hyprland = { pkgs, lib, ... }: {
     home.packages = [ pkgs.playerctl ];
 
-    wayland.windowManager.hyprland.settings = {
-      "$mainMod" = "SUPER";
+    wayland.windowManager.hyprland.settings =
+      let
+        b = key: dispatcher: {
+          _args = [ key (lib.generators.mkLuaInline dispatcher) ];
+        };
+        bo = key: dispatcher: opts: {
+          _args = [ key (lib.generators.mkLuaInline dispatcher)
+            (lib.generators.mkLuaInline opts) ];
+        };
+      in
+      {
       bind = [
-        # Example binds, see https://wiki.hypr.land/Configuring/Binds/ for more
-        "$mainMod, Super_L, exec, hyprlauncher"
-        "$mainMod, C, killactive,"
-        "$mainMod, E, exec, kitty --class yazi -e 'yazi'"
-        "$mainMod, V, exec,  cursor-clip"
+        # Main binds
+        (b "Super_L" "hl.dsp.exec_cmd(\"hyprlauncher\")")
+        (b "SUPER + C" "hl.dsp.window.close()")
+        (b "SUPER + F" "hl.dsp.window.fullscreen()")
+        (b "SUPER + E" "hl.dsp.exec_cmd(\"kitty --class yazi -e 'yazi'\")")
+        (b "SUPER + V" "hl.dsp.exec_cmd(\"cursor-clip\")")
 
-        # Make an screenshot
-        "$mainMod Shift_L, S, exec, grimblast copysave area"
-        "$mainMod, Print, exec, grimblast copysave screen"
-        ", Print, exec, grimblast copysave active"
-
-        # Switch to fullscreen
-        "$mainMod, F, fullscreen"
+        # Screenshots
+        (b "SUPER + Shift_L" "hl.dsp.exec_cmd(\"grimblast copysave area\")")
+        (b "SUPER + Print" "hl.dsp.exec_cmd(\"grimblast copysave screen\")")
+        (b "Print" "hl.dsp.exec_cmd(\"grimblast copysave active\")")
 
         # Power and lock options
-        "$mainMod, L, exec, hyprlock"
-        "$mainMod, M, exec, command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown -t 'Shutting down...' --post-cmd 'shutdown -P 0' || hyprctl dispatch exit"
+        (b "SUPER + L" "hl.dsp.exec_cmd(\"hyprlock\")")
+        (b "SUPER + M" "hl.dsp.exec_cmd(\"command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown -t 'Shutting down...' --post-cmd 'shutdown -P 0' || uwsm stop\")")
 
-        # Move focus with mainMod + arrow keys
-        "$mainMod, left, movefocus, l"
-        "$mainMod, right, movefocus, r"
-        "$mainMod, up, movefocus, u"
-        "$mainMod, down, movefocus, d"
+        # Move window focus
+        (b "SUPER + left" "hl.dsp.focus({ direction = \"left\" })")
+        (b "SUPER + right" "hl.dsp.focus({ direction = \"right\" })")
+        (b "SUPER + up" "hl.dsp.focus({ direction = \"up\" })")
+        (b "SUPER + down" "hl.dsp.focus({ direction = \"down\" })")
 
-        # Scroll through existing workspaces with mainMod + scroll
-        "$mainMod, mouse_down, workspace, e+1"
-        "$mainMod, mouse_up, workspace, e-1"
+        # Scroll through existing workspaces
+        (b "SUPER + mouse_down" "hl.dsp.focus({ workspace = \"e+1\" })")
+        (b "SUPER + mouse_up" "hl.dsp.focus({ workspace = \"e-1\" })")
 
-        # Switch workspaces with mainMod + [0-9]
-        "$mainMod, 1, workspace, 1"
-        "$mainMod, 2, workspace, 2"
-        "$mainMod, 3, workspace, 3"
-        "$mainMod, 4, workspace, 4"
-        "$mainMod, 5, workspace, 5"
-        "$mainMod, 6, workspace, 6"
-        "$mainMod, 7, workspace, 7"
-        "$mainMod, 8, workspace, 8"
-        "$mainMod, 9, workspace, 9"
-        "$mainMod, 0, workspace, 10"
-      ];
-      bindm = [
-        # Move/resize windows with mainMod + LMB/RMB and dragging
-        "$mainMod, mouse:272, movewindow"
-        "$mainMod, mouse:273, resizewindow"
-      ];
-      bindel = [
-        # Laptop multimedia keys for volume and LCD brightness
-        ",XF86AudioRaiseVolume, exec, wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+"
-        ",XF86AudioLowerVolume, exec, wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"
-        ",XF86AudioMute, exec, wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"
-        ",XF86AudioMicMute, exec, wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"
-        ",XF86MonBrightnessUp, exec, brightnessctl -e4 -n2 set 5%+"
-        ",XF86MonBrightnessDown, exec, brightnessctl -e4 -n2 set 5%-"
-      ];
-      bindl = [
+        # Switch workspaces
+        (b "SUPER + 1" "hl.dsp.focus({ workspace = \"1\"})")
+        (b "SUPER + 2" "hl.dsp.focus({ workspace = \"2\"})")
+        (b "SUPER + 3" "hl.dsp.focus({ workspace = \"3\"})")
+        (b "SUPER + 4" "hl.dsp.focus({ workspace = \"4\"})")
+        (b "SUPER + 5" "hl.dsp.focus({ workspace = \"5\"})")
+        (b "SUPER + 6" "hl.dsp.focus({ workspace = \"6\"})")
+        (b "SUPER + 7" "hl.dsp.focus({ workspace = \"7\"})")
+        (b "SUPER + 8" "hl.dsp.focus({ workspace = \"8\"})")
+        (b "SUPER + 9" "hl.dsp.focus({ workspace = \"9\"})")
+
+        # Move/resize windows
+        (bo "SUPER + mouse:272" "hl.dsp.window.drag()" "{ mouse = true }")
+
+        # Multimedia keys
+        (bo "XF86AudioRaiseVolume" "hl.dsp.exec_cmd(\"wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+\")" "{ locked = true, repeating = true }")
+        (bo "XF86AudioLowerVolume" "hl.dsp.exec_cmd(\"wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-\")" "{ locked = true, repeating = true }")
+        (bo "XF86AudioMute" "hl.dsp.exec_cmd(\"wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle\")" "{ locked = true, repeating = true }")
+        (bo "XF86AudioMicMute" "hl.dsp.exec_cmd(\"wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle\")" "{ locked = true, repeating = true }")
+        (bo "XF86MonBrightnessUp" "hl.dsp.exec_cmd(\"brightnessctl -e4 -n2 set 5%+\")" "{ locked = true, repeating = true }")
+        (bo "XF86MonBrightnessDown" "hl.dsp.exec_cmd(\"brightnessctl -e4 -n2 set 5%-\")" "{ locked = true, repeating = true }")
+
         # Requires playerctl
-        ", XF86AudioNext, exec, playerctl next"
-        ", XF86AudioPause, exec, playerctl play-pause"
-        ", XF86AudioPlay, exec, playerctl play-pause"
-        ", XF86AudioPrev, exec, playerctl previous"
+        (bo "XF86MonBrightnessDown" "hl.dsp.exec_cmd(\"playerctl next\")" "{ locked = true }")
+        (bo "XF86MonBrightnessDown" "hl.dsp.exec_cmd(\"playerctl play-pause\")" "{ locked = true }")
+        (bo "XF86MonBrightnessDown" "hl.dsp.exec_cmd(\"playerctl play-pause\")" "{ locked = true }")
+        (bo "XF86MonBrightnessDown" "hl.dsp.exec_cmd(\"playerctl previous\")" "{ locked = true }")
       ];
     };
   };

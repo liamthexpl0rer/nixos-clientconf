@@ -1,8 +1,23 @@
 {
   flake.modules.homeManager.hyprland = {
-    wayland.windowManager.hyprland.settings.monitor = [
-      ", highrr, auto, 1"
-      "HDMI-A-1, preferred, auto, 1"
-    ];
+    wayland.windowManager.hyprland = {
+      configType = "lua";
+      settings = {
+        monitor = [
+          {
+            output = "";
+            mode = "highrr";
+            position = "auto";
+            scale = 1;
+          }
+          {
+            output = "HDMI-A-1";
+            mode = "preferred";
+            position = "auto";
+            scale = 1;
+          }
+        ];
+      };
+    };
   };
 }

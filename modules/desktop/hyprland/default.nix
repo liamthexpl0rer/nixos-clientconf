@@ -19,6 +19,7 @@
   flake.modules.homeManager.hyprland =  { pkgs, ... }: {
     wayland.windowManager.hyprland = {
       enable = true;
+      configType = "lua";
       systemd = {
         enable = false;
         variables = [ "--all" ];

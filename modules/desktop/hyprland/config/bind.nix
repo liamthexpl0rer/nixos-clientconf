@@ -63,10 +63,10 @@
         (bo "XF86MonBrightnessDown" "hl.dsp.exec_cmd(\"brightnessctl -e4 -n2 set 5%-\")" "{ locked = true, repeating = true }")
 
         # Requires playerctl
-        (bo "XF86MonBrightnessDown" "hl.dsp.exec_cmd(\"playerctl next\")" "{ locked = true }")
-        (bo "XF86MonBrightnessDown" "hl.dsp.exec_cmd(\"playerctl play-pause\")" "{ locked = true }")
-        (bo "XF86MonBrightnessDown" "hl.dsp.exec_cmd(\"playerctl play-pause\")" "{ locked = true }")
-        (bo "XF86MonBrightnessDown" "hl.dsp.exec_cmd(\"playerctl previous\")" "{ locked = true }")
+        (bo "XF86AudioNext" "hl.dsp.exec_cmd(\"playerctl next\")" "{ locked = true }")
+        (bo "XF86AudioPause" "hl.dsp.exec_cmd(\"playerctl play-pause\")" "{ locked = true }")
+        (bo "XF86AudioPlay" "hl.dsp.exec_cmd(\"playerctl play-pause\")" "{ locked = true }")
+        (bo "XF86AudioPrev" "hl.dsp.exec_cmd(\"playerctl previous\")" "{ locked = true }")
       ];
     };
   };

@@ -1,11 +1,15 @@
 {
   flake.modules.nixos.hyprland = { pkgs, lib, ... }: {
     # Install necessary programs
+    services.upower.enable = true;
     services.gnome.gnome-keyring.enable = true;
 
     # Install fonts
     fonts.fontDir.enable = true;
-    fonts.packages = builtins.filter lib.attrsets.isDerivation (builtins.attrValues pkgs.nerd-fonts);
+    fonts.enableDefaultPackages = true;
+    fonts.packages = with pkgs; [
+      nerd-fonts.meslo-lg
+    ];
 
     # Enable the Hyprland Desktop Environment
     programs.hyprland = {

@@ -1,6 +1,6 @@
 { config, pkgs, ... }: {
 
-  flake.modules.nixos."hosts/l14m-gamingpc" = { pkgs, ... }: {
+  flake.modules.nixos."hosts/l14m-gamingpc" = {
     imports = [
       # Include the results of the hardware scan.
       ./_hardware-configuration.nix
@@ -72,17 +72,6 @@
         "nofail" # Prevent system from failing if this drive doesn't mount
       ];
     };
-
-    # Fixing bluetooth kernel issue (should be removed when fixed)
-    boot.kernelPatches = [
-    {
-      name = "Bluetooth: btmtk: accept too short WMT FUNC_CTRL events";
-      patch = pkgs.fetchurl {
-        url = "https://git.kernel.org/pub/scm/linux/kernel/git/bluetooth/bluetooth-next.git/patch/?id=162b1adeb057d28ad84fd8a03f3c50cf08db5c62";
-        hash = "sha256-ij0hQmC0U++AdXWQy6nycnDe6z4yaMoQIrSiLal5DHc=";
-      };
-    }
-  ];
 
     # Enable policies for chromium based browsers
     programs.chromium.enable = true;

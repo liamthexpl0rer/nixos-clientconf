@@ -1,4 +1,9 @@
 {
+  flake.modules.nixos.hyprland = {
+    services.upower.enable = true;
+    services.power-profiles-daemon.enable = true;
+  };
+
   flake.modules.homeManager.hyprland = {
     services.wayle = {
       enable = true;

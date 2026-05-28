@@ -1,7 +1,6 @@
 {
   flake.modules.nixos.hyprland = { pkgs, lib, ... }: {
     # Install necessary programs
-    services.upower.enable = true;
     services.gnome.gnome-keyring.enable = true;
 
     # Install fonts

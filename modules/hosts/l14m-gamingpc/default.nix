@@ -51,6 +51,7 @@
 
         # Development Tools
         dev
+        ai
 
         # Single Applications
         wine

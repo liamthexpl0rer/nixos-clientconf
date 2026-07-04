@@ -46,6 +46,7 @@
         # Gaming Applications
         trucky
         kocity
+        openrct2
         ed-tools
         r2modman
 
@@ -56,7 +57,6 @@
         # Single Applications
         wine
         brave
-        packettracer
         nitrokey-app2
         easyeffects
         filezilla

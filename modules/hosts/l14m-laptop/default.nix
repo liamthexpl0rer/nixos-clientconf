@@ -33,7 +33,6 @@
         hyprland
 
         # Application Groups
-        ai
         dev
         office
 

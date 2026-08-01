@@ -6,6 +6,7 @@
     ];
 
     home.pointerCursor = {
+      enable = true;
       hyprcursor.enable = true;
 
       package = pkgs.apple-cursor;

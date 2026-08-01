@@ -13,7 +13,7 @@
       users.users.jlk = {
         isNormalUser = true;
         description = "L14m";
-        extraGroups = [ "networkmanager" "wheel" ];
+        extraGroups = [ "networkmanager" "wheel" "scanner" "lp" ];
         initialPassword = "initpw";
       };
     };

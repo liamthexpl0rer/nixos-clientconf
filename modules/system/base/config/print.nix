@@ -25,11 +25,11 @@
       enable = true;
       extraBackends = with pkgs; [
         sane-airscan
-        hplip
+        hplipWithPlugin
       ];
     };
     services.udev.packages = [ pkgs.sane-airscan ];
-    # services.ipp-usb.enable=true;
+    services.ipp-usb.enable=true;
 
     # Install GUI
     environment.systemPackages = [ pkgs.simple-scan ];

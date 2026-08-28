@@ -40,7 +40,6 @@
         wine
         brave
         nitrokey-app2
-        packettracer # .deb file needs to be downloaded first!
         filezilla
       ];
       home.stateVersion = "25.11";

@@ -22,6 +22,7 @@
       rustdesk
       openrgb
       obs
+      vpn
 
       # Gaming
       steam
@@ -35,6 +36,8 @@
 
     home-manager.users.jlk = {
       imports = with config.flake.modules.homeManager; [
+        base
+
         # Desktop Environment
         hyprland
 

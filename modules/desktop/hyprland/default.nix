@@ -19,7 +19,7 @@
   };
 
   # Enable the home manager module
-  flake.modules.homeManager.hyprland =  { pkgs, ... }: {
+  flake.modules.homeManager.hyprland = { pkgs, ... }: {
     wayland.windowManager.hyprland = {
       enable = true;
       configType = "lua";

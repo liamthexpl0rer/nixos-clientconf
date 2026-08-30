@@ -1,4 +1,9 @@
-{ inputs, lib, config, ... }:
+{
+  inputs,
+  lib,
+  config,
+  ...
+}:
 let
   prefix = "hosts/";
 in
@@ -21,6 +26,8 @@ in
           inherit specialArgs;
           modules = [
             module
+            config.flake.modules.nixos.base
+            config.flake.modules.homeManager.base
             inputs.home-manager.nixosModules.home-manager
             {
               home-manager.extraSpecialArgs = specialArgs;

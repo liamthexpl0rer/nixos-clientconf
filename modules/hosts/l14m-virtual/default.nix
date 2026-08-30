@@ -4,14 +4,15 @@
     imports = [
       # Include the results of the hardware scan.
       ./_hardware-configuration.nix
-    ] ++ (with config.flake.modules.nixos; [
-        # Modules (nixos/flake)
-        base
-        shell
-        vm-guest
+    ]
+    ++ (with config.flake.modules.nixos; [
+      # Modules (nixos/flake)
+      base
+      shell
+      vm-guest
 
-        # Users
-        jlk
+      # Users
+      jlk
     ]);
 
     home-manager.users.jlk = {

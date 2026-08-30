@@ -15,11 +15,17 @@
         increase_microphone_volume = "Microphone Volume Up";
         increase_volume = "Volume Up";
         increase_volume_small = "Shift+Volume Up";
-        mic_mute = ["Microphone Mute" "Meta+Volume Mute"];
+        mic_mute = [
+          "Microphone Mute"
+          "Meta+Volume Mute"
+        ];
         mute = "Volume Mute";
       };
       ksmserver = {
-        "Lock Session" = ["Meta+L" "Screensaver"];
+        "Lock Session" = [
+          "Meta+L"
+          "Screensaver"
+        ];
         "Log Out" = "Ctrl+Alt+Del";
       };
       kwin = {
@@ -28,7 +34,10 @@
         "Switch to Desktop 2" = "Ctrl+F2";
         "Switch to Desktop 3" = "Ctrl+F3";
         "Switch to Desktop 4" = "Ctrl+F4";
-        "Walk Through Windows" = ["Meta+Tab" "Alt+Tab"];
+        "Walk Through Windows" = [
+          "Meta+Tab"
+          "Alt+Tab"
+        ];
         "Window Close" = "Alt+F4";
         "Window Operations Menu" = "Alt+F3";
         "Window Quick Tile Bottom" = "Meta+Down";

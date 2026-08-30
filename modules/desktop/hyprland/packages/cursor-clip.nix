@@ -4,9 +4,9 @@
       _args = [
         "hyprland.start"
         (lib.generators.mkLuaInline ''
-          function()
-            hl.exec_cmd("cursor-clip --daemon")
-	        end
+                    function()
+                      hl.exec_cmd("cursor-clip --daemon")
+          	        end
         '')
       ];
     };

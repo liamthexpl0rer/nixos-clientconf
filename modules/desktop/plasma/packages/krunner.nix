@@ -11,7 +11,12 @@
       position = "center";
       historyBehavior = "enableSuggestions";
       shortcuts = {
-        launch = ["Alt+F2" "Meta" "Alt+Space" "Search"];
+        launch = [
+          "Alt+F2"
+          "Meta"
+          "Alt+Space"
+          "Search"
+        ];
       };
     };
   };

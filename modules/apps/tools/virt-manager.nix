@@ -1,6 +1,6 @@
 {
   flake.modules.nixos.virt-manager = {
-    users.groups.libvirtd.members = ["jlk"];
+    users.groups.libvirtd.members = [ "jlk" ];
     programs.virt-manager.enable = true;
 
     virtualisation = {

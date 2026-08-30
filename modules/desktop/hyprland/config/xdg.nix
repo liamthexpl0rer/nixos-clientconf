@@ -23,7 +23,7 @@
     };
   };
 
-  flake.module.homeManager.hyprland = { pkgs, ...}: {
+  flake.module.homeManager.hyprland = { pkgs, ... }: {
     xdg.portal = {
       configFile."xdg-desktop-portal-termfilechooser/config" = {
         force = true;

@@ -1,10 +1,10 @@
 {
-  flake.modules.nixos.steam = {pkgs, ... }: {
+  flake.modules.nixos.steam = { pkgs, ... }: {
     # Install flatpak packages
     services.flatpak.packages = [
-        "com.valvesoftware.Steam"
-        "com.valvesoftware.Steam.CompatibilityTool.Proton-GE"
-        "com.valvesoftware.Steam.Utility.steamtinkerlaunch"
+      "com.valvesoftware.Steam"
+      "com.valvesoftware.Steam.CompatibilityTool.Proton-GE"
+      "com.valvesoftware.Steam.Utility.steamtinkerlaunch"
     ];
 
     # Flatpak overrides

@@ -1,5 +1,5 @@
 {
-  flake.modules.nixos.office =  {
+  flake.modules.nixos.office = {
     # Install flatpak packages
     services.flatpak.packages = [
       "org.onlyoffice.desktopeditors"
@@ -9,12 +9,12 @@
   };
   flake.modules.homeManager.office = { pkgs, ... }: {
     home.packages = with pkgs; [
-        birdtray
+      birdtray
     ];
 
     services.nextcloud-client = {
-        enable = true;
-        startInBackground = true;
+      enable = true;
+      startInBackground = true;
     };
   };
 }

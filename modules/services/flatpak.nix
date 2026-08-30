@@ -14,7 +14,7 @@
         onCalendar = "weekly";
       };
 
-      overrides.global ={
+      overrides.global = {
         Context.filesystems = [
           "/nix/store:ro"
           "/run/current-system/sw/share/X11/fonts:ro"

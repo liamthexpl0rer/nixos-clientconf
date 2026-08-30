@@ -83,26 +83,28 @@
           location = "top";
 
           # Configure Layout
-          layout = [{
-            monitor = "*";
-            left = [
-              "dashboard"
-              "hyprland-workspaces"
-              "window-title"
-            ];
-            center = [
-              "clock"
-            ];
-            right = [
-              "systray"
-              "media"
-              "volume"
-              "network"
-              "bluetooth"
-              "battery"
-              "notifications"
-            ];
-          }];
+          layout = [
+            {
+              monitor = "*";
+              left = [
+                "dashboard"
+                "hyprland-workspaces"
+                "window-title"
+              ];
+              center = [
+                "clock"
+              ];
+              right = [
+                "systray"
+                "media"
+                "volume"
+                "network"
+                "bluetooth"
+                "battery"
+                "notifications"
+              ];
+            }
+          ];
         };
       };
     };

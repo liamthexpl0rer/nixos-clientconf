@@ -67,7 +67,7 @@
             config = {
               Appearance = {
                 use24hFormat = true;
-                dateDisplayFormat= "BesideTime";
+                dateDisplayFormat = "BesideTime";
               };
             };
           }

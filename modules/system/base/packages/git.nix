@@ -8,8 +8,8 @@ topLevel: {
           inherit (topLevel.config.flake.meta.users.${config.home.username}.git) email;
           inherit (topLevel.config.flake.meta.users.${config.home.username}.git) signingkey;
         };
-        init =  {
-            defaultBranch = "main";
+        init = {
+          defaultBranch = "main";
         };
         commit = {
           gpgsign = true;

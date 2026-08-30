@@ -1,5 +1,5 @@
 {
-  flake.modules.nixos.base = {pkgs, ... }: {
+  flake.modules.nixos.base = { pkgs, ... }: {
     services.displayManager.sddm = {
       enable = true;
       wayland.enable = true;

@@ -1,5 +1,5 @@
 {
-  flake.modules.homeManager.kocity =  { pkgs, ... }: {
+  flake.modules.homeManager.kocity = { pkgs, ... }: {
     home.packages = [ pkgs.knockoutcitylauncher ];
   };
 }

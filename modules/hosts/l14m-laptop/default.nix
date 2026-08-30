@@ -4,25 +4,26 @@
     imports = [
       # Include the results of the hardware scan.
       ./_hardware-configuration.nix
-    ] ++ (with config.flake.modules.nixos; [
-        # Modules (nixos/flake)
-        base
-        flatpak
+    ]
+    ++ (with config.flake.modules.nixos; [
+      # Modules (nixos/flake)
+      base
+      flatpak
 
-        # Desktop Environment (plasma and/or hyprland)
-        hyprland
+      # Desktop Environment (plasma and/or hyprland)
+      hyprland
 
-        # Application Groups
-        office
-        social
+      # Application Groups
+      office
+      social
 
-        # Applications
-        pikabackup
-        minecraft
-        virt-manager
+      # Applications
+      pikabackup
+      minecraft
+      virt-manager
 
-        # Users
-        jlk
+      # Users
+      jlk
     ]);
 
     home-manager.users.jlk = {

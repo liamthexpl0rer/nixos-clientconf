@@ -1,5 +1,5 @@
 {
-  flake.modules.nixos.hytale =  { pkgs, ... }: {
+  flake.modules.nixos.hytale = { pkgs, ... }: {
     # Install flatpak packages
     services.flatpak.packages = [
       rec {

@@ -4,39 +4,37 @@
     imports = [
       # Include the results of the hardware scan.
       ./_hardware-configuration.nix
-    ] ++ (with config.flake.modules.nixos; [
-        # Modules (nixos/flake)
-        base
-        flatpak
+    ]
+    ++ (with config.flake.modules.nixos; [
+      # Modules (nixos/flake)
+      flatpak
 
-        # Desktop Environment
-        hyprland
+      # Desktop Environment
+      hyprland
 
-        # Application Groups
-        social-gaming
-        office
-        social
+      # Application Groups
+      social-gaming
+      office
+      social
 
-        # Applications
-        pikabackup
-        rustdesk
-        openrgb
-        obs
+      # Applications
+      pikabackup
+      rustdesk
+      openrgb
+      obs
 
-        # Gaming
-        steam
-        hytale
-        minecraft
-        star-citizen
+      # Gaming
+      steam
+      hytale
+      minecraft
+      star-citizen
 
-        # Users
-        jlk
+      # Users
+      jlk
     ]);
 
     home-manager.users.jlk = {
       imports = with config.flake.modules.homeManager; [
-        base
-
         # Desktop Environment
         hyprland
 
@@ -67,7 +65,8 @@
     fileSystems."/mnt/outsource" = {
       device = "/dev/disk/by-uuid/de9f32e5-fc45-4ab2-909b-cda7eae83e76";
       fsType = "ext4";
-      options = [ # If you don't have this options attribute, it'll default to "defaults"
+      options = [
+        # If you don't have this options attribute, it'll default to "defaults"
         # boot options for fstab. Search up fstab mount options you can use
         "nofail" # Prevent system from failing if this drive doesn't mount
       ];

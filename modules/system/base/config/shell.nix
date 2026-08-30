@@ -1,6 +1,10 @@
 {
-  flake.modules.nixos.base = {pkgs, ... }: {
-    environment.systemPackages = with pkgs; [ fastfetch zsh-powerlevel10k nerd-fonts.meslo-lg ];
+  flake.modules.nixos.base = { pkgs, ... }: {
+    environment.systemPackages = with pkgs; [
+      fastfetch
+      zsh-powerlevel10k
+      nerd-fonts.meslo-lg
+    ];
     programs.zsh = {
       enable = true;
       enableCompletion = true;

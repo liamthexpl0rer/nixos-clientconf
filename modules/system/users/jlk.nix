@@ -8,12 +8,16 @@
       };
     };
 
-
     modules.nixos.jlk = { pkgs, ... }: {
       users.users.jlk = {
         isNormalUser = true;
         description = "L14m";
-        extraGroups = [ "networkmanager" "wheel" "scanner" "lp" ];
+        extraGroups = [
+          "networkmanager"
+          "wheel"
+          "scanner"
+          "lp"
+        ];
         initialPassword = "initpw";
       };
     };

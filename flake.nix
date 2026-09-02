@@ -24,6 +24,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    # Star Citizen
     nix-citizen.url = "github:LovingMelody/nix-citizen";
   };
 

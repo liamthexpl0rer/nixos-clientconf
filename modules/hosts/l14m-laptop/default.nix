@@ -7,7 +7,6 @@
     ]
     ++ (with config.flake.modules.nixos; [
       # Modules (nixos/flake)
-      base
       flatpak
 
       # Desktop Environment (plasma and/or hyprland)
@@ -15,11 +14,9 @@
 
       # Application Groups
       office
-      social
 
       # Applications
       pikabackup
-      minecraft
       virt-manager
 
       # Users
@@ -35,6 +32,7 @@
 
         # Application Groups
         dev
+        social
         office
 
         # Single Applications

@@ -1,11 +1,32 @@
 {
-  flake.modules.nixos.base = { pkgs, ... }: {
+  flake.modules.nixos.base = { inputs, lib, pkgs, ... }: {
+    imports = [ inputs.lanzaboote.nixosModules.lanzaboote ];
+
     # Bootloader
-    boot.loader.systemd-boot = {
-      enable = true;
-      consoleMode = "max";
+    environment.systemPackages = [
+      # For debugging and troubleshooting Secure Boot.
+      pkgs.sbctl
+    ];
+
+    # Lanzaboote currently replaces the systemd-boot module.
+    # This setting is usually set to true in configuration.nix
+    # generated at installation time. So we force it to false
+    # for now.
+    boot = {
+      loader = {
+        systemd-boot = {
+          enable = lib.mkForce false;
+          consoleMode = "max";
+        };
+        efi.canTouchEfiVariables = true;
+      };
+      lanzaboote = {
+        enable = true;
+        autoGenerateKeys.enable = true;
+        autoEnrollKeys.enable = true;
+        pkiBundle = "/var/lib/sbctl";
+      };
     };
-    boot.loader.efi.canTouchEfiVariables = true;
 
     # Use latest kernel.
     boot.kernelPackages = pkgs.linuxPackages_latest;

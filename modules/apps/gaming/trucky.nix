@@ -3,7 +3,6 @@
     nixpkgs.overlays = [
       inputs.self.overlays.default
     ];
-
     home.packages = [ pkgs.trucky ];
   };
 }

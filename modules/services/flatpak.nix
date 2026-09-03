@@ -5,13 +5,16 @@
       inputs.nix-flatpak.nixosModules.nix-flatpak
     ];
 
-    # Enable & configure flatpak
+    # Configure flatpak
     services.flatpak = {
-      enable = true;
+      uninstallUnmanaged = true;
 
-      update.auto = {
-        enable = true;
-        onCalendar = "weekly";
+      update = {
+        onActivation = false;
+        auto = {
+          enable = true;
+          onCalendar = "weekly";
+        };
       };
 
       overrides.global = {

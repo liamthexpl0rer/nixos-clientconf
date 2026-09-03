@@ -1,17 +1,19 @@
 {
   flake.modules.nixos.office = {
     # Install flatpak packages
-    services.flatpak.packages = [
-      "org.onlyoffice.desktopeditors"
-      "org.mozilla.Thunderbird"
-      "io.anytype.anytype"
-    ];
+    services.flatpak = {
+      enable = true;
+      packages = [
+        "io.anytype.anytype"
+        "org.onlyoffice.desktopeditors"
+      ];
+    };
   };
   flake.modules.homeManager.office = { pkgs, ... }: {
     home.packages = with pkgs; [
-      birdtray
+      thunderbird
+      libreoffice
     ];
-
     services.nextcloud-client = {
       enable = true;
       startInBackground = true;

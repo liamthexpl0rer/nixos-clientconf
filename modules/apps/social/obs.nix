@@ -1,7 +1,5 @@
 {
-  flake.modules.nixos.obs = {
-    services.flatpak.packages = [
-      "com.obsproject.Studio"
-    ];
+  flake.modules.homeManager.obs = { pkgs, ... }: {
+    home.packages = [ pkgs.obs-studio ];
   };
 }

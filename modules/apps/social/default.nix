@@ -1,14 +1,10 @@
 {
-  flake.modules.nixos.social = {
-    services.flatpak.packages = [
-      "im.riot.Riot"
-      "org.signal.Signal"
+  flake.modules.homeManager.social = { pkgs, ... }: {
+    home.packages = with pkgs; [
+      element-desktop
+      mumble
+      signal-desktop
+      stoat-desktop
     ];
-
-    services.flatpak.overrides = {
-      "org.signal.Signal".Context.Environment = [
-        "SIGNAL_PASSWORD_STORE=gnome-libsecret"
-      ];
-    };
   };
 }

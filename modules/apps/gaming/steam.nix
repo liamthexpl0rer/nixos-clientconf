@@ -1,27 +1,32 @@
 {
   flake.modules.nixos.steam = { pkgs, ... }: {
-    # Install flatpak packages
-    services.flatpak.packages = [
-      "com.valvesoftware.Steam"
-      "com.valvesoftware.Steam.CompatibilityTool.Proton-GE"
-      "com.valvesoftware.Steam.Utility.steamtinkerlaunch"
-    ];
+    services.flatpak = {
+      enable = true;
 
-    # Flatpak overrides
-    services.flatpak.overrides = {
-      "com.valvesoftware.Steam".Context = {
-        filesystems = [
-          "/mnt/outsource/exthome/Games/SteamLibrary/:rw"
+      # Install flatpak packages
+      packages = [
+        "com.valvesoftware.Steam"
+        "com.valvesoftware.Steam.CompatibilityTool.Proton-GE"
+        "com.valvesoftware.Steam.Utility.steamtinkerlaunch"
+      ];
 
-          # For r2modman
-          "~/.config/r2modmanPlus-local/:rw"
+      # Flatpak overrides
+      overrides = {
+        "com.valvesoftware.Steam".Context = {
+          filesystems = [
+            "/mnt/outsource/exthome/Games/SteamLibrary/:rw"
 
-          # For EDHM
-          "~/EDHM_UI/:ro"
-        ];
+            # For r2modman
+            "~/.config/r2modmanPlus-local/:rw"
+
+            # For EDHM
+            "~/EDHM_UI/:ro"
+          ];
+        };
       };
     };
 
+    # Install required udev rules
     environment.systemPackages = with pkgs; [
       steam-devices-udev-rules
     ];

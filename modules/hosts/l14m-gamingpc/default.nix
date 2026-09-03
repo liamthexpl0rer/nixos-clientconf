@@ -15,19 +15,15 @@
       # Application Groups
       social-gaming
       office
-      social
 
       # Applications
       pikabackup
-      rustdesk
       openrgb
-      obs
       vpn
 
       # Gaming
       steam
       hytale
-      minecraft
       star-citizen
 
       # Users
@@ -43,6 +39,7 @@
 
         # Application Groups
         office
+        social
 
         # Gaming Applications
         trucky
@@ -50,16 +47,19 @@
         openrct2
         ed-tools
         r2modman
+        minecraft
 
         # Development Tools
         dev
 
         # Single Applications
+        obs
         wine
         brave
         nitrokey-app2
         easyeffects
         filezilla
+        rustdesk
       ];
       home.stateVersion = "25.11";
     };

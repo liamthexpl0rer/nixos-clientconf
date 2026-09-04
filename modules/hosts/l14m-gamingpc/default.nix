@@ -47,6 +47,7 @@
         openrct2
         ed-tools
         r2modman
+        radicle-node
         minecraft
 
         # Development Tools

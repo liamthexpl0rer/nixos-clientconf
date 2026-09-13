@@ -34,7 +34,6 @@
 
           # Power and lock options
           (b "SUPER + L" "hl.dsp.exec_cmd(\"hyprlock\")")
-          (b "SUPER + M" "hl.dsp.exec_cmd(\"command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown -t 'Shutting down...' --post-cmd 'shutdown -P 0' || uwsm stop\")")
 
           # Move window focus
           (b "SUPER + left" "hl.dsp.focus({ direction = \"left\" })")

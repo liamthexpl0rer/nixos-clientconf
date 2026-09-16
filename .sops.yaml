@@ -1,0 +1,9 @@
+keys:
+  - &user_jlk age1ye8jld70ff6m8u6lk73n2tw82q556ad68mvu73srtgtuxl70kass5884nm
+  - &host_l14m-gamingpc age175jvkaw7e2qmsw45kqkevwd9uvcyh92g7rjy9sj4lhzzfuj0v48s7dmnec
+creation_rules:
+  - path_regex: ./*
+    key_groups:
+      - age:
+          - *user_jlk
+          - *host_l14m-gamingpc

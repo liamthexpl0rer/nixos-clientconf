@@ -17,7 +17,6 @@
       office
 
       # Applications
-      pikabackup
       openrgb
       vpn
 

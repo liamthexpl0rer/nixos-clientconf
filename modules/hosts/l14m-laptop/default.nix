@@ -16,7 +16,6 @@
       office
 
       # Applications
-      pikabackup
       virt-manager
 
       # Users

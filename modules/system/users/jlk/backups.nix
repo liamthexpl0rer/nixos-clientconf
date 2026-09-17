@@ -67,6 +67,11 @@
       compression = "auto,zstd";
       startAt = "Sun *-*-* 00:00:00";
       persistentTimer = true;
+      preHook = ''
+        if ! ${pkgs.procps}/bin/pgrep -f 'borg (mount|serve|list|extract|check)' >/dev/null; then
+          borg break-lock "$BORG_REPO" || true
+        fi
+      '';
     };
   };
 }

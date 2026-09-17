@@ -18,7 +18,6 @@
         "credentials=${config.sops.templates."borgbackup.env".path}"
         "x-systemd.automount"
         "noauto"
-        "x-systemd.idle-timeout=60"
         "_netdev"
       ];
     };

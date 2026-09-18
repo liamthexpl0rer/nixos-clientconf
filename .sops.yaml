@@ -1,9 +1,11 @@
 keys:
   - &user_jlk age1ye8jld70ff6m8u6lk73n2tw82q556ad68mvu73srtgtuxl70kass5884nm
-  - &host_l14m-gamingpc age175jvkaw7e2qmsw45kqkevwd9uvcyh92g7rjy9sj4lhzzfuj0v48s7dmnec
+  - &host_l14m-gamingpc age1n5m05xzetgfd5062u9zfatmtj4q4s9fpw07rqlepfd8asvkjkdaqc39fxl
+  - &host_l14m-laptop age1yk3nd9e95ufs5fmns0nca967wssxgreja47nu2lselhyzdmdgv4st8t2cw
 creation_rules:
   - path_regex: ./*
     key_groups:
       - age:
           - *user_jlk
           - *host_l14m-gamingpc
+          - *host_l14m-laptop

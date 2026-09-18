@@ -26,8 +26,16 @@
   boot.extraModulePackages = [ ];
 
   fileSystems."/" = {
-    device = "/dev/disk/by-uuid/6873c0c1-3d32-4772-8ddf-2ff294624a75";
+    device = "/dev/mapper/cryptroot";
     fsType = "ext4";
+  };
+
+  boot.initrd = {
+    luks.devices."cryptroot" = {
+      crypttabExtraOpts = [ "fido2-device=auto" ];
+      device = "/dev/disk/by-uuid/c64decf9-1af1-4f64-9df2-98bb18a167a8";
+    };
+    systemd.enable = true;
   };
 
   fileSystems."/boot" = {

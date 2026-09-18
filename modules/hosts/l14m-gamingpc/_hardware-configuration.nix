@@ -8,6 +8,7 @@
   modulesPath,
   ...
 }:
+
 {
   imports = [
     (modulesPath + "/installer/scan/not-detected.nix")
@@ -17,9 +18,7 @@
     "nvme"
     "xhci_pci"
     "ahci"
-    "usb_storage"
     "usbhid"
-    "sd_mod"
   ];
   boot.initrd.kernelModules = [ ];
   boot.kernelModules = [ ];
@@ -39,17 +38,15 @@
   };
 
   fileSystems."/boot" = {
-    device = "/dev/disk/by-uuid/1BB2-3D89";
+    device = "/dev/disk/by-uuid/2EF2-1C3C";
     fsType = "vfat";
     options = [
-      "fmask=0077"
-      "dmask=0077"
+      "fmask=0007"
+      "dmask=0007"
     ];
   };
 
-  swapDevices = [
-    { device = "/dev/disk/by-uuid/270ad0f7-9ec4-431c-99df-96cd76c4a66d"; }
-  ];
+  swapDevices = [ ];
 
   nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";
   hardware.cpu.amd.updateMicrocode = lib.mkDefault config.hardware.enableRedistributableFirmware;

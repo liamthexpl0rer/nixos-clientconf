@@ -4,7 +4,6 @@
     services.flatpak = {
       enable = true;
       packages = [
-        "io.anytype.anytype"
         "org.onlyoffice.desktopeditors"
       ];
     };
@@ -14,6 +13,7 @@
       thunderbird
       libreoffice
     ];
+    programs.joplin-desktop.enable = true;
     services.nextcloud-client = {
       enable = true;
       startInBackground = true;

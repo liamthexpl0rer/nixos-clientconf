@@ -1,5 +1,5 @@
 {
-  flake.modules.homeManager.hyprland = {
+  flake.modules.nixos.hyprland = {
     programs.neovim = {
       enable = true;
       defaultEditor = true;
@@ -7,7 +7,6 @@
       # Symlink aliases
       viAlias = true;
       vimAlias = true;
-      vimdiffAlias = true;
 
       # Set default behavior
       withRuby = false;

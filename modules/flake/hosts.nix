@@ -29,7 +29,11 @@ in
             config.flake.modules.nixos.base
             inputs.home-manager.nixosModules.home-manager
             {
-              home-manager.extraSpecialArgs = specialArgs;
+	      home-manager = {
+	        useGlobalPkgs = true;
+                useUserPackages = true;
+		extraSpecialArgs = specialArgs;
+	      };
             }
           ];
         };

@@ -1,4 +1,4 @@
-{ config, pkgs, ... }: {
+{ config, pkgs, lib, ... }: {
 
   flake.modules.nixos."hosts/l14m-gamingpc" = {
     imports = [
@@ -39,18 +39,16 @@
         # Application Groups
         office
         social
+	      jetbrains
 
         # Gaming Applications
         trucky
         kocity
         openrct2
-        # ed-tools
+        ed-tools
         r2modman
         radicle-node
         minecraft
-
-        # Development Tools
-        dev
 
         # Single Applications
         obs
@@ -59,7 +57,7 @@
         nitrokey-app2
         easyeffects
         filezilla
-        rustdesk
+        # rustdesk
       ];
       home.stateVersion = "26.05";
     };
@@ -75,8 +73,14 @@
       ];
     };
 
-    # Enable policies for chromium based browsers
-    programs.chromium.enable = true;
+    nixpkgs.config = {
+      allowUnfreePredicate = pkg: builtins.elem (lib.getName pkg) [
+        "edhm-ui"
+        "knockoutcitylauncher"
+	      "jetbrains.webstorm"
+      ];
+      permittedInsecurePackages = [ "radicle-node-1.10.3" ];
+    };
 
     # This value determines the NixOS release from which the default
     # settings for stateful data, like file locations and database versions

@@ -18,6 +18,5 @@
       radicle.node.enable = true;
       ssh-agent.enable = true;
     };
-    nixpkgs.config.permittedInsecurePackages = [ "radicle-node-1.10.3" ];
   };
 }

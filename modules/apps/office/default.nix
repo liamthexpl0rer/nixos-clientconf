@@ -10,10 +10,12 @@
   };
   flake.modules.homeManager.office = { pkgs, ... }: {
     home.packages = with pkgs; [
-      thunderbird
       libreoffice
     ];
-    programs.joplin-desktop.enable = true;
+    programs = {
+      joplin-desktop.enable = true;
+      thunderbird.enable = true;
+    };
     services.nextcloud-client = {
       enable = true;
       startInBackground = true;

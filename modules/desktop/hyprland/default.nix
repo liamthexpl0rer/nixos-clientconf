@@ -4,13 +4,6 @@
     services.gnome.gnome-keyring.enable = true;
     programs.dconf.enable = true;
 
-    # Install fonts
-    fonts.fontDir.enable = true;
-    fonts.enableDefaultPackages = true;
-    fonts.packages = with pkgs; [
-      nerd-fonts.meslo-lg
-    ];
-
     # Enable the Hyprland Desktop Environment
     programs.hyprland = {
       enable = true;

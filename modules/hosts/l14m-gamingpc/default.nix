@@ -44,19 +44,20 @@
         # Gaming Applications
         trucky
         kocity
-        openrct2
-        ed-tools
+        # openrct2
+        # ed-tools
         r2modman
         radicle-node
-        minecraft
+        # minecraft
 
         # Single Applications
-        obs
+        # obs
         wine
         brave
         nitrokey-app2
         easyeffects
         filezilla
+        vscodium
         # rustdesk
       ];
       home.stateVersion = "26.05";

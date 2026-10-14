@@ -30,13 +30,13 @@
         hyprland
 
         # Application Groups
-        dev
         social
         office
 
         # Single Applications
         wine
         brave
+        vscodium
         nitrokey-app2
         filezilla
       ];

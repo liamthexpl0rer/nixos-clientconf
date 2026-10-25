@@ -6,7 +6,6 @@
       profiles.default = {
         extensions = with pkgs; [
           # Extensions needs to be packaged =
-          # mistralai.mistral-vibe-code
           # eenaree.webstorm-new-dark
           # radicle-ide-plugins-team.radicle
           vscode-extensions.grafana.grafana-alloy
@@ -31,7 +30,8 @@
           "editor.fontFamily" = "'JetBrains Mono', monospace";
           "workbench.colorTheme" = "Dark Modern";
           "terminal.integrated.initialHint" = false;
-          "terminal.integrated.fontFamily" = "'MesloLGS Nerd Font Mono', monospace"; 
+          "terminal.integrated.fontFamily" = "'MesloLGS Nerd Font Mono', monospace";
+          "diffEditor.ignoreTrimWhitespace" = false; 
         };
       };
     };

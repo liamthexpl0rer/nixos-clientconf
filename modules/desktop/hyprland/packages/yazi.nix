@@ -1,5 +1,8 @@
 {
   flake.modules.nixos.hyprland = { pkgs, ... }: {
+    # Configure dependencies
+    services.udisks2.enable = true;
+
     xdg.portal = {
       enable = true;
       extraPortals = [ pkgs.xdg-desktop-portal-termfilechooser ];
@@ -53,6 +56,7 @@
       '';
     };
 
+    # Install and configure yazi
     programs.yazi = {
       enable = true;
       enableZshIntegration = true;

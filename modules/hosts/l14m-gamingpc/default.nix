@@ -39,7 +39,6 @@
         # Application Groups
         office
         social
-	      jetbrains
 
         # Gaming Applications
         trucky

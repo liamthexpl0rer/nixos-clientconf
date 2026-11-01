@@ -34,7 +34,6 @@
       crypttabExtraOpts = [ "fido2-device=auto" ];
       device = "/dev/disk/by-uuid/c64decf9-1af1-4f64-9df2-98bb18a167a8";
     };
-    systemd.enable = true;
   };
 
   fileSystems."/boot" = {

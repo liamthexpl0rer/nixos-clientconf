@@ -21,14 +21,14 @@
       {
         bind = [
           # Main binds
-          (b "SUPER + Super_L" "hl.dsp.exec_cmd(\"hyprlauncher\")")
+          (bo "SUPER + Super_L" "hl.dsp.exec_cmd(\"hyprlauncher\")" "{ release = true }")
           (b "SUPER + C" "hl.dsp.window.close()")
           (b "SUPER + F" "hl.dsp.window.fullscreen()")
           (b "SUPER + T" "hl.dsp.exec_cmd(\"kitty\")")
           (b "SUPER + V" "hl.dsp.exec_cmd(\"cursor-clip\")")
 
           # Screenshots
-          (b "SUPER + Shift_L" "hl.dsp.exec_cmd(\"grimblast copysave area\")")
+          (b "SUPER + Shift_L + S" "hl.dsp.exec_cmd(\"grimblast copysave area\")")
           (b "SUPER + Print" "hl.dsp.exec_cmd(\"grimblast copysave screen\")")
           (b "Print" "hl.dsp.exec_cmd(\"grimblast copysave active\")")
 

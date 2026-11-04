@@ -31,7 +31,7 @@
           "workbench.colorTheme" = "Dark Modern";
           "terminal.integrated.initialHint" = false;
           "terminal.integrated.fontFamily" = "'MesloLGS Nerd Font Mono', monospace";
-          "diffEditor.ignoreTrimWhitespace" = false; 
+          "diffEditor.ignoreTrimWhitespace" = false;
         };
       };
     };

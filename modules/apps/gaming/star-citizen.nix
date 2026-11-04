@@ -14,10 +14,12 @@
     };
 
     # Configure swap
-    swapDevices = [{
-      device = "/var/lib/swapfile";
-      size = 8*1024; # 8 GiB
-    }];
+    swapDevices = [
+      {
+        device = "/var/lib/swapfile";
+        size = 8 * 1024; # 8 GiB
+      }
+    ];
     zramSwap.enable = true;
 
     # Enables the star citizen module

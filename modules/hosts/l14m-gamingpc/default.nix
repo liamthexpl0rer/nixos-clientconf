@@ -1,4 +1,10 @@
-{ config, pkgs, lib, ... }: {
+{
+  config,
+  pkgs,
+  lib,
+  ...
+}:
+{
 
   flake.modules.nixos."hosts/l14m-gamingpc" = {
     imports = [
@@ -74,11 +80,13 @@
     };
 
     nixpkgs.config = {
-      allowUnfreePredicate = pkg: builtins.elem (lib.getName pkg) [
-        "edhm-ui"
-        "knockoutcitylauncher"
-	      "libsciter"
-      ];
+      allowUnfreePredicate =
+        pkg:
+        builtins.elem (lib.getName pkg) [
+          "edhm-ui"
+          "knockoutcitylauncher"
+          "libsciter"
+        ];
       permittedInsecurePackages = [ "radicle-node-1.10.3" ];
     };
 

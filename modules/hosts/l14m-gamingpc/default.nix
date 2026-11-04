@@ -77,7 +77,7 @@
       allowUnfreePredicate = pkg: builtins.elem (lib.getName pkg) [
         "edhm-ui"
         "knockoutcitylauncher"
-	      "jetbrains.webstorm"
+	      "libsciter"
       ];
       permittedInsecurePackages = [ "radicle-node-1.10.3" ];
     };

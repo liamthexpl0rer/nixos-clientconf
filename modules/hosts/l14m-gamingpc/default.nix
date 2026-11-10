@@ -27,6 +27,7 @@
       vpn
 
       # Gaming
+      sunshine
       steam
       hytale
       star-citizen

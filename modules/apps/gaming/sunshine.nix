@@ -1,11 +1,8 @@
 {
-  flake.modules.nixos.sunshine = { pkgs, cfg, inputs, ... }: {
-    home-manager.users.${cfg.user}.imports = [
-      inputs.flake.modules.homeManager.sunshine
-    ];
-
+  flake.modules.nixos.sunshine = { pkgs, ... }: {
     services.sunshine = {
       enable = true;
+      autoStart = false;
       openFirewall = true;
       capSysAdmin = true;
       settings = {

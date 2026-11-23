@@ -54,6 +54,7 @@
         # ed-tools
         r2modman
         radicle-node
+        sunshine
         # minecraft
 
         # Single Applications

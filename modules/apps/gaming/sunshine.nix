@@ -1,5 +1,9 @@
 {
-  flake.modules.nixos.sunshine = { pkgs, ... }: {
+  flake.modules.nixos.sunshine = { pkgs, cfg, inputs, ... }: {
+    home-manager.users.${cfg.user}.imports = [
+      inputs.flake.modules.homeManager.sunshine
+    ];
+
     services.sunshine = {
       enable = true;
       openFirewall = true;
@@ -81,8 +85,8 @@
   };
 
   # Setup headless display/monitor for sunshine in hyprland
-  flake.modules.homeManager.hyprland = { lib, osConfig, ... }: {
-    wayland.windowManager.hyprland = lib.mkIf osConfig.services.sunshine.enable {
+  flake.modules.homeManager.sunshine = {
+    wayland.windowManager.hyprland = {
       extraConfig = ''
         require('sunshine')
 
@@ -118,7 +122,7 @@
       }];
     };
 
-    xdg.configFile."hypr/sunshine.lua".text = lib.mkIf osConfig.services.sunshine.enable ''
+    xdg.configFile."hypr/sunshine.lua".text = ''
       function sunshine(width, height, fps, hdr)
         if not width then
           -- Runs when stopping stream

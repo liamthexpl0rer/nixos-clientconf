@@ -28,6 +28,9 @@
       location = "/mnt/outsource/exthome/Games/star-citizen/";
       umu.enable = true;
 
+      # Use wine-astral from cache rather than building it locally
+      includeOverlay = false;
+
       # Additional commands before the game starts
       preCommands = ''
         export DXVK_HUD=compiler;

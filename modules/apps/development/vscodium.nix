@@ -34,6 +34,7 @@
           "diffEditor.ignoreTrimWhitespace" = false;
           "git.allowForcePush" = true;
           "git.confirmSync" = false;
+          "redhat.telemetry.enabled" = false;
         };
       };
     };

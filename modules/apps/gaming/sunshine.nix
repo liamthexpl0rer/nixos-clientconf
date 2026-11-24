@@ -21,10 +21,12 @@
           image = "steam.png";
           output = "/tmp/sunshine-sbp.log";
           cmd = "sunshine-steam-bpm";
-          prep-cmd = [{
-            do = "";
-            undo = "setsid flatpak run com.valvesoftware.Steam steam://close/bigpicture";
-          }];
+          prep-cmd = [
+            {
+              do = "";
+              undo = "setsid flatpak run com.valvesoftware.Steam steam://close/bigpicture";
+            }
+          ];
           image-path = "steam.png";
         }
       ];
@@ -113,10 +115,12 @@
           hl.exec_cmd("hyprctl output create headless SUNSHINE-1")
         end)
       '';
-      settings.monitor = [{
-        output = "SUNSHINE-1";
-        disabled = true;
-      }];
+      settings.monitor = [
+        {
+          output = "SUNSHINE-1";
+          disabled = true;
+        }
+      ];
     };
 
     xdg.configFile."hypr/sunshine.lua".text = ''

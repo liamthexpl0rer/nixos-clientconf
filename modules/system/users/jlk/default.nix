@@ -28,6 +28,9 @@
           ++ lib.optionals config.services.printing.enable [ "lp" ];
           initialHashedPassword = "$6$aR9jNPxaGC31V1HC$Z9YLCQV9NwKNMTlBoonLg5YkwGp4/wjlSHYIx02vagvHLjBRN3unCmvQoqFMUXdy1PQt/JKm0PoL9VRUz2C/b1";
         };
+
+        # Activate backups
+        backupUsers = [ "jlk" ];
       };
   };
 }

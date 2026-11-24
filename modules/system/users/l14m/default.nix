@@ -8,26 +8,22 @@
       };
     };
 
-    modules.nixos.l14m =
-      {
-        pkgs,
-        hostConfig,
-        config,
-        ...
-      }:
-      {
-        # Create user
-        users.users.l14m = {
-          isNormalUser = true;
-          description = "L14m";
-          extraGroups = [
-            "networkmanager"
-            "wheel"
-            "scanner"
-            "lp"
-          ];
-          initialHashedPassword = "$6$aR9jNPxaGC31V1HC$Z9YLCQV9NwKNMTlBoonLg5YkwGp4/wjlSHYIx02vagvHLjBRN3unCmvQoqFMUXdy1PQt/JKm0PoL9VRUz2C/b1";
-        };
+    modules.nixos.l14m = {
+      # Create user
+      users.users.l14m = {
+        isNormalUser = true;
+        description = "L14m";
+        extraGroups = [
+          "wheel"
+          "networkmanager"
+          "scanner"
+          "lp"
+        ];
+        initialHashedPassword = "$6$aR9jNPxaGC31V1HC$Z9YLCQV9NwKNMTlBoonLg5YkwGp4/wjlSHYIx02vagvHLjBRN3unCmvQoqFMUXdy1PQt/JKm0PoL9VRUz2C/b1";
       };
+
+      # Activate backups
+      backupUsers = [ "l14m" ];
+    };
   };
 }

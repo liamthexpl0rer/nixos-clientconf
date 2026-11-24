@@ -1,8 +1,10 @@
 {
-  flake.modules.nixos.jlk =
+  flake.modules.nixos.base =
     {
+      lib,
       pkgs,
       config,
+      options,
       hostConfig,
       ...
     }:
@@ -30,7 +32,7 @@
       };
 
       # Edit systemd service to catch-up
-      systemd.services.borgbackup-job-home-jlk = {
+      systemd.services.borgbackup-job-home = {
         unitConfig.RequiresMountsFor = [ "/mnt/backups" ];
         wants = [ "network-online.target" ];
         after = [ "network-online.target" ];
@@ -42,31 +44,32 @@
       };
 
       # Configure backups
-      services.borgbackup.jobs.home-jlk = {
-        paths = "/home/jlk";
+      services.borgbackup.jobs.home = {
+        paths = map (user: config.users.users.${user}.home) config.backupUsers;
+        repo = "/mnt/backups/${hostConfig.name}";
         exclude = [
-          "/home/jlk/Downloads"
-          "/home/jlk/EDHM_UI"
+          "/home/*/Downloads"
+          "/home/*/EDHM_UI"
 
           # Caches
-          "/home/jlk/.cache"
-          "/home/jlk/.var/app/*/cache"
+          "/home/*/.cache"
+          "/home/*/.var/app/*/cache"
 
           # Trash
-          "/home/jlk/.local/share/Trash"
-          "/home/jlk/.var/app/*/data/Trash"
+          "/home/*/.local/share/Trash"
+          "/home/*/.var/app/*/data/Trash"
 
           # Flatpak installations
-          "/home/jlk/.local/share/flatpak"
+          "/home/*/.local/share/flatpak"
 
           # VMs and containers
-          "/home/jlk/.local/share/containers"
-          "/home/jlk/.local/share/libvirt"
+          "/home/*/.local/share/containers"
+          "/home/*/.local/share/libvirt"
         ];
         extraCreateArgs = [ "--exclude-caches" ];
         encryption.mode = "none";
-        repo = "/mnt/backups/${hostConfig.name}";
         prune.keep = {
+          daily = 7;
           weekly = 4;
           monthly = 6;
         };

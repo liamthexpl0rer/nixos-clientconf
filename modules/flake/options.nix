@@ -10,7 +10,7 @@
           lib.types.submodule {
             options.git = {
               email = lib.mkOption { type = lib.types.str; };
-              username = lib.mkOption { type = lib.types.str; };
+              name = lib.mkOption { type = lib.types.str; };
               signingkey = lib.mkOption {
                 type = lib.types.nullOr lib.types.str;
                 default = null;

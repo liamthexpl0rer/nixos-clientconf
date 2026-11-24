@@ -3,7 +3,7 @@
     meta.users.jlk = {
       git = {
         email = "liamthexpl0rer@l14mx.de";
-        username = "liamthexpl0rer";
+        name = "liamthexpl0rer";
         signingkey = "6DF02F41092A9B30";
       };
     };

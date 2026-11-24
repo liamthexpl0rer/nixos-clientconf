@@ -4,7 +4,7 @@ topLevel: {
       enable = true;
       settings = {
         user = {
-          inherit (topLevel.config.flake.meta.users.${config.home.username}.git) username;
+          inherit (topLevel.config.flake.meta.users.${config.home.username}.git) name;
           inherit (topLevel.config.flake.meta.users.${config.home.username}.git) email;
           inherit (topLevel.config.flake.meta.users.${config.home.username}.git) signingkey;
         };

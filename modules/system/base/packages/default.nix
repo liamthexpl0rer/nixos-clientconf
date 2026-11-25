@@ -4,7 +4,7 @@
       bind
       tree
       unzip
-      htop
+      btop
     ];
   };
   flake.modules.homeManager.base = { pkgs, ... }: {

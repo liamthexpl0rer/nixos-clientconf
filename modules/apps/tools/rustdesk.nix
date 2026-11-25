@@ -1,5 +1,14 @@
 {
-  flake.modules.homeManager.rustdesk = { pkgs, ... }: {
-    home.packages = [ pkgs.rustdesk ];
+  flake.modules.nixos.rustdesk = {
+    services.flatpak = {
+      enable = true;
+
+      # Install flatpak packages
+      packages = [
+        "com.rustdesk.RustDesk"
+      ];
+    };
   };
 }
+
+

@@ -24,6 +24,7 @@
 
       # Applications
       openrgb
+      rustdesk
       vpn
 
       # Gaming
@@ -65,7 +66,6 @@
         easyeffects
         filezilla
         vscodium
-        # rustdesk
       ];
       home.stateVersion = "26.05";
     };

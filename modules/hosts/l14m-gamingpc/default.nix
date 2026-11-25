@@ -51,7 +51,7 @@
         trucky
         kocity
         # openrct2
-        # ed-tools
+        ed-tools
         r2modman
         radicle-node
         sunshine

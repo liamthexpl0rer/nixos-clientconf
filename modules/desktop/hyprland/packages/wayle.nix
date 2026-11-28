@@ -69,6 +69,11 @@
           notification = {
             label-show = false;
             icon-color = "#ffffff";
+            blocklist = [
+              "steam_app_*"
+              "stoat-desktop"
+              "dev.vencord.Vesktop"
+            ];
           };
         };
 

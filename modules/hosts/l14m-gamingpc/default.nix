@@ -20,6 +20,7 @@
 
       # Application Groups
       social-gaming
+      amdgpu
       office
 
       # Applications
